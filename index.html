@@ -66,6 +66,12 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
 .plan-kicker{font-size:10px;letter-spacing:.12em;color:#a56d20;font-weight:700}
 .plan-tag{display:inline-block;margin-top:9px;padding:4px 8px;border-radius:99px;background:#edf3f8;color:#53697d;font-size:10px}
 @media(max-width:700px){.plan-grid{grid-template-columns:1fr}.model-select{overflow-x:auto;flex-wrap:nowrap}.model-select button{white-space:nowrap}}
+.model-detail-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px 14px;background:rgba(244,248,251,.92);border-bottom:1px solid rgba(139,160,181,.2)}
+.model-detail-panel article{padding:10px 11px;border:1px solid rgba(139,160,181,.2);border-radius:9px;background:rgba(255,255,255,.8);min-width:0}
+.model-detail-panel small{display:block;font-size:9px;letter-spacing:.12em;color:#9a6a28;font-weight:700;margin-bottom:4px}
+.model-detail-panel span{font-size:11px;line-height:1.5;color:#42596e;display:block}
+@media(max-width:700px){.model-detail-panel{grid-template-columns:1fr 1fr}.model-detail-panel article:last-child{grid-column:1/-1}}
+
 
 </style>
 </head>
@@ -97,6 +103,11 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
     <div class="view-head"><div><b id="viewer-title">3D HOUSE EXPLORER</b><br><small>Drag to orbit · scroll to zoom · right-drag to pan</small></div><div class="tag">MODEL SCALE: CONCEPTUAL</div></div>
     <div class="model-select" id="model-select"><button class="active" data-model="house">Whole house</button><button data-model="feed">Feeding system</button><button data-model="water">Watering system</button><button data-model="brood">Brooding area</button><button data-model="control">ESP32 control</button><button data-model="eggs">Egg handling</button></div>
     <div class="model-caption" id="model-caption">Whole building view: existing shell, closed gable roof, ridge posts, four feed routes, three water lines, external feed hopper, chick-stage brooding zone and optional layer-stage egg station.</div>
+    <div class="model-detail-panel" id="model-detail-panel" aria-live="polite">
+     <article><small>STRUCTURE & DIMENSIONS</small><span id="model-detail-structure">10 m × 8 m existing shell; one continuous gable roof with two slopes and a closed ridge running along the 10 m axis.</span></article>
+     <article><small>COMPONENTS IN THIS VIEW</small><span id="model-detail-components">Roof sheets, rafters, ridge beam and cap, central support posts, walls, floor, four feed routes, three water lines and service stations.</span></article>
+     <article><small>ENGINEERING NOTES</small><span id="model-detail-notes">Roof pitch, timber sizes, post spacing and connections are conceptual assumptions. Verify on site before construction.</span></article>
+    </div>
     <div id="scene" aria-label="Interactive 3D poultry house model"><div id="viewer-status" class="viewer-status" role="status" aria-live="polite"><div><strong>Loading interactive 3D model…</strong><small>Preparing the engineering viewer. This may take a moment.</small></div></div><div id="dimension-overlay" style="display:none;position:absolute;left:12px;top:12px;z-index:2;padding:9px 11px;border:1px solid rgba(130,150,170,.35);border-radius:8px;background:rgba(255,255,255,.88);color:#344b61;font-size:11px;pointer-events:none">HOUSE ENVELOPE · 8 m × 10 m<br>Wall height · approximately 3.5–4 m<br>Closed ridge · assumed 26.6° pitch; verify pitch and post spacing on site</div></div>
     <div class="view-foot"><span>Drag: orbit · right-drag: pan · wheel/pinch: zoom · tap/click: inspect</span><div class="view-tools"><button id="cinematic">Cinematic</button><button id="reset">Reset</button><button id="topview">Top view</button></div></div>
     <div class="cad-panel"><span class="cad-label">CAD CAMERA</span><button data-cad="left" title="Rotate left">↶</button><button data-cad="right" title="Rotate right">↷</button><button data-cad="up" title="Rotate up">↑</button><button data-cad="down" title="Rotate down">↓</button><button data-cad="panleft" title="Pan left">⇤</button><button data-cad="panright" title="Pan right">⇥</button><button data-cad="panup" title="Pan up">⇧</button><button data-cad="pandown" title="Pan down">⇩</button><button data-cad="zoomin">＋ Zoom</button><button data-cad="zoomout">－ Zoom</button><button id="grid-toggle" class="active">Grid on</button><button id="explode-toggle">Explode view</button><button id="dimension-toggle">Dimensions</button><button id="section-toggle">Section cut</button></div>
@@ -395,6 +406,14 @@ const modelInfo={
  control:['3D ESP32 CONTROL SYSTEM','DETAILED CONTROL ENCLOSURE · enclosure door · ESP32 board and USB connector · DIN rail · terminal blocks · fuse/protection module · cable glands · status indicators · low-voltage sensor cables. Monitoring first; qualified adult/electrician for mains work.'],
  eggs:['3D EGG HANDLING SYSTEM','DETAILED LAYER-STAGE ASSEMBLY · individual nest compartments · dividers · sloped roofs · bedding mats · entrance lips · collection shelves and roller guides · sorting surface · clean egg crates. Manual collection first; only for laying flocks.']
 };
+const modelDetails={
+ house:["10 m long × 8 m wide; wall height provisionally 3.5–4 m. Single continuous gable roof: ridge follows the 10 m length, two slopes span the 8 m width, closed ridge cap and overhangs.","Full shell, corrugated wall and roof surfaces, gable ends, rafters, ridge beam/cap, central timber posts, rain edges, ventilation openings, four feed routes, three water lines, external feed hopper, ESP32 enclosure, brooding zone and egg-handling station.","This is a proposed reconstruction, not a measured survey. Roof pitch, timber sections, joints, post spacing, openings and equipment clearances are assumptions. Confirm structural capacity with a competent builder."],
+ feed:["Four parallel longitudinal feeding routes in the 10 m building; central dry feed storage is designed externally near the service end. Exact line spacing remains adjustable.","External sealed hopper, lid, inspection hatch, outlet collar, distribution manifold, four troughs, side guards, access pans, supports, clamps and refill platform.","Food-contact parts must be poultry/food safe and cleanable. Confirm feeder capacity and spacing for the chosen bird type. Manual filling is the initial low-cost concept."],
+ water:["Three longitudinal drinking-water lines supplied from the existing tank. Pipe size, line spacing and drinker count are not yet specified.","Tank, lid, isolation valve, filter housing and bowl, pressure regulator, gauge, header, three pipes, nipple droppers, clips and flush valves.","Water must remain continuously available. Confirm tank elevation, pressure, water quality, pipe compatibility and manufacturer drinker spacing before installation."],
+ brood:["Removable brooding zone at one end of the building; size changes with chick number and age.","Framed removable partitions, access gate, chick guard, starter feeder trays, chick drinkers, catch trays and bedding area.","Final area and equipment counts require a husbandry plan. Suitable brooding warmth is still required even though temperature automation is excluded from this website."],
+ control:["Protected low-voltage control point near the entrance; proposed monitoring-first arrangement.","Splash-resistant enclosure, door, ESP32 board, USB connector, DIN rail, terminals, fuse/protection module, cable glands, status LEDs and sensor cables.","Select components and ratings from actual loads and wiring design. Keep low voltage separated from mains; qualified adult/electrician handles mains work."],
+ eggs:["Separate layer-stage station; use only if the flock is intended for egg production.","Nest compartments, dividers, sloped roofs, bedding mats, entrance lips, collection shelves, roller guides, sorting surface and clean crates.","Nest quantity and dimensions depend on bird type and husbandry guidance. Keep the collection area clean and separate from feed dust and wet zones."]
+};
 function showModel(name){
  if(exploded){for(const [o,p] of originalPositions)o.position.copy(p);originalPositions.clear();exploded=false;document.getElementById('explode-toggle').classList.remove('active');document.getElementById('explode-toggle').textContent='Explode view';}
  const isHouse=name==='house';
@@ -403,6 +422,10 @@ function showModel(name){
  document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('active',b.dataset.model===name));
  document.getElementById('viewer-title').textContent=modelInfo[name][0];
  document.getElementById('model-caption').textContent=modelInfo[name][1];
+ const detail=modelDetails[name];
+ document.getElementById('model-detail-structure').textContent=detail[0];
+ document.getElementById('model-detail-components').textContent=detail[1];
+ document.getElementById('model-detail-notes').textContent=detail[2];
  document.querySelectorAll('[data-layer]').forEach(el=>{el.disabled=!isHouse;el.parentElement.style.opacity=isHouse?'1':'.45'});
  const poses={house:[[13,10.5,16],[0,2.35,0]],feed:[[9,7,10],[0,.8,0]],water:[[9,7,10],[0,1,0]],brood:[[8,6,8],[0,.7,0]],control:[[6,4.5,7],[0,1,0]],eggs:[[8,6,8],[0,.8,0]]};
  camera.position.set(...poses[name][0]);controls.target.set(...poses[name][1]);controls.autoRotate=false;cinematicUntil=0;controls.update();selectObject(null);
