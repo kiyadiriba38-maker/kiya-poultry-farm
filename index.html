@@ -2,13 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c1118">
-<title>KIYA 500 — Poultry House Engineering</title>
+<meta name="theme-color" content="#edf3f8">
+<title>KIYA 500 — Poultry House | 3D Studio</title>
 <style>
 :root{--bg:#0b1016;--panel:#111923;--panel2:#151f2b;--line:#253342;--muted:#91a0b1;--text:#edf3f8;--gold:#e8b45b;--blue:#65b9ee;--green:#78c69a;--red:#e68c75}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:inherit;cursor:pointer}a{color:var(--gold);text-decoration:none}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:#0e151e;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;gap:11px;align-items:center;padding:0 8px}.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#e8b45b,#956b30);display:grid;place-items:center;color:#17130c;font-weight:900}.brand strong{display:block;letter-spacing:.12em;font-size:13px}.brand small{color:var(--muted);font-size:11px}.navlabel{font-size:10px;letter-spacing:.15em;color:#738296;padding:0 10px;margin-bottom:6px}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;color:#aebbc8;margin:2px 0}.nav button.active,.nav button:hover{background:#1a2734;color:#fff}.nav button span{display:inline-block;width:23px;color:var(--gold)}.side-note{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}.side-note b{color:var(--text);display:block;margin-bottom:5px}.main{min-width:0}.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text)}.status{border:1px solid #315443;color:#91d4ac;background:#14271f;padding:6px 10px;border-radius:99px;font-size:11px}.content{padding:26px 28px 60px;max-width:1600px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}.eyebrow{color:var(--gold);letter-spacing:.17em;font-size:10px;font-weight:700}.heading h1{font-size:27px;letter-spacing:-.04em;margin:4px 0}.heading p{margin:0;color:var(--muted)}.tag{font-size:11px;color:#b6c3d0;border:1px solid var(--line);padding:7px 10px;border-radius:8px;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:21px;margin:5px 0 1px}.metric em{font-style:normal;color:#8493a4;font-size:11px}.viewer-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}.viewer{background:#0d151e;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.view-head{height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.view-head b{font-size:13px}.view-head small{color:var(--muted)}#scene{height:440px;width:100%;display:block;position:relative}#scene canvas{display:block;width:100%;height:100%}.view-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.view-tools{display:flex;gap:6px}.view-tools button,.mini-btn{background:#1a2633;border:1px solid #304052;border-radius:7px;padding:6px 9px;font-size:11px}.view-tools button:hover,.mini-btn:hover{border-color:var(--gold)}.inspect{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.inspect h3{font-size:13px;margin:0 0 4px}.inspect p{color:var(--muted);font-size:12px;margin:0 0 15px}.layer{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #24313e;font-size:12px}.layer label{display:flex;gap:8px;align-items:center;cursor:pointer}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.layer input{accent-color:var(--gold)}.detail{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}.detail small{color:var(--muted);font-size:10px;letter-spacing:.1em}.detail h4{margin:5px 0;font-size:14px}.detail p{margin:0;color:#a8b5c2}.section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.section h2{font-size:18px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.card .num{font-size:10px;color:var(--gold);letter-spacing:.15em}.card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:var(--muted);margin:0}.card ul{padding-left:17px;color:#b5c1cc;font-size:12px;margin:10px 0 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:500}.table td:last-child{color:#cbd5df}.notice{padding:13px 15px;border:1px solid #66502d;background:#211b12;color:#d9c49e;border-radius:10px;font-size:12px;margin-top:14px}.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.step{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.step i{font-style:normal;width:25px;height:25px;flex:0 0 25px;border-radius:7px;background:#2b2418;color:var(--gold);display:grid;place-items:center;font-size:11px}.step b{font-size:12px}.step p{margin:3px 0 0;color:var(--muted);font-size:11px}.footer{border-top:1px solid var(--line);margin-top:35px;padding-top:17px;color:#718093;font-size:11px;display:flex;justify-content:space-between;gap:12px}.mobile-menu{display:none}
 @media(max-width:1050px){.app{grid-template-columns:210px 1fr}.viewer-wrap{grid-template-columns:1fr}.inspect{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}.inspect h3,.inspect>p{grid-column:1/-1}.detail{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.app{display:block}.side{display:none}.top{height:58px;padding:0 16px}.content{padding:20px 14px 40px}.heading{display:block}.heading .tag{display:inline-block;margin-top:12px}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:18px}#scene{height:340px}.view-foot{align-items:flex-start;flex-direction:column}.cards,.two-col,.steps{grid-template-columns:1fr}.inspect{display:block}.footer{display:block}.footer span{display:block;margin:4px 0}}
+
+/* KIYA 500 light glass / cinematic visual system */
+:root{--bg:#edf3f8;--panel:rgba(255,255,255,.76);--panel2:rgba(255,255,255,.88);--line:rgba(139,160,181,.25);--muted:#687b8e;--text:#17283a;--gold:#b77b25;--blue:#258dc4;--green:#348b61;--red:#c7654d}
+body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 100%);color:var(--text)}
+.side{background:rgba(255,255,255,.68);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-right:1px solid rgba(255,255,255,.8);box-shadow:8px 0 35px rgba(36,62,88,.045)}
+.mark{background:linear-gradient(135deg,#f4d69b,#c28a3e);box-shadow:0 8px 22px rgba(183,123,37,.22)}
+.brand small,.navlabel,.crumb,.heading p,.metric small,.metric em,.inspect p,.detail p,.section-head p,.card p,.card ul,.table th,.step p,.footer{color:var(--muted)}
+.nav button{color:#607286}.nav button.active,.nav button:hover{background:rgba(255,255,255,.92);color:#17283a;box-shadow:0 5px 18px rgba(39,69,98,.08)}
+.side-note,.metric,.viewer,.inspect,.card,.step{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.92);box-shadow:0 12px 34px rgba(38,67,94,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.side-note{color:#687b8e}.side-note b{color:#17283a}
+.top{border-bottom:1px solid rgba(139,160,181,.22);background:rgba(255,255,255,.42);backdrop-filter:blur(18px)}
+.status{border:1px solid rgba(183,123,37,.25);color:#96611b;background:rgba(255,246,226,.8)}
+.eyebrow{color:#a56d20}
+.tag{color:#64788c;border:1px solid rgba(139,160,181,.28);background:rgba(255,255,255,.58)}
+.metric strong{color:#17283a}
+.viewer{overflow:hidden;background:rgba(255,255,255,.56)}
+.view-head{border-bottom:1px solid rgba(139,160,181,.2)}
+#scene{height:520px;background:radial-gradient(ellipse at 50% 30%,#fff 0%,#e9f1f8 64%,#dfe9f2 100%)}
+#scene canvas{filter:drop-shadow(0 18px 26px rgba(49,73,96,.12))}
+.view-foot{border-top:1px solid rgba(139,160,181,.2);color:#687b8e}
+.view-tools button,.mini-btn{background:rgba(255,255,255,.78);border:1px solid rgba(139,160,181,.28);color:#344b61;box-shadow:0 4px 12px rgba(40,65,90,.06)}
+.view-tools button:hover,.mini-btn:hover{border-color:#c28a3e;background:#fff}
+.inspect h3,.section h2,.card h3,.step b,.detail h4{color:#17283a}
+.layer{border-top:1px solid rgba(139,160,181,.2)}
+.detail{border-top:1px solid rgba(139,160,181,.2)}
+.table th,.table td{border-bottom:1px solid rgba(139,160,181,.2)}
+.table td:last-child{color:#425a70}
+.notice{border:1px solid rgba(183,123,37,.22);background:rgba(255,247,230,.82);color:#79531d;box-shadow:0 8px 22px rgba(110,83,35,.04)}
+.step i{background:rgba(239,218,180,.55);color:#96611b}
+.footer{border-top:1px solid rgba(139,160,181,.25)}
+.heading h1{color:#14283d}
+@media(max-width:700px){#scene{height:390px}.top{background:rgba(255,255,255,.7)}}
+
 </style>
 </head>
 <body>
@@ -91,15 +124,15 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
 const host=document.getElementById('scene');
-const scene=new THREE.Scene();scene.background=new THREE.Color('#0d151e');
-const camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,1000);camera.position.set(12,10,14);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,2.4,0);controls.maxPolarAngle=Math.PI*.49;
-scene.add(new THREE.HemisphereLight(0xc8ddf1,0x29313b,2));
-const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(7,13,8);sun.castShadow=true;scene.add(sun);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#e9f1f8');
+const camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,1000);camera.position.set(13,10.5,16);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,2.35,0);controls.maxPolarAngle=Math.PI*.49;controls.autoRotate=true;controls.autoRotateSpeed=.42;
+scene.add(new THREE.HemisphereLight(0xffffff,0x9baaba,2.15));
+const sun=new THREE.DirectionalLight(0xffffff,3.0);sun.position.set(7,15,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);const fill=new THREE.DirectionalLight(0xd8eaff,1.05);fill.position.set(-9,7,-8);scene.add(fill);
 const root=new THREE.Group();scene.add(root);const layers={building:new THREE.Group(),feed:new THREE.Group(),water:new THREE.Group(),posts:new THREE.Group(),storage:new THREE.Group(),control:new THREE.Group()};Object.values(layers).forEach(g=>root.add(g));
 const mat=(color,roughness=.75,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,transparent,opacity,side:THREE.DoubleSide});
-const concrete=mat('#4a5662'),wall=mat('#82909d',.8,true,.17),roof=mat('#687783',.8,true,.72),wood=mat('#9b6d4c'),gold=mat('#e5b052'),blue=mat('#58b5e8'),green=mat('#65bd8a'),violet=mat('#a88add'),dark=mat('#253442');
+const concrete=mat('#b8c5d0'),wall=mat('#aebdca',.85,true,.22),roof=mat('#8fa5b7',.72,true,.54),wood=mat('#a8784f'),gold=mat('#d59a3e'),blue=mat('#319bd0'),green=mat('#55a978'),violet=mat('#8e79c7'),dark=mat('#657b8e'),steel=mat('#71889a');
 function box(group,name,x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.name=name;m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
 function cyl(group,name,x,y,z,r,h,material){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),material);m.position.set(x,y,z);m.name=name;m.castShadow=true;group.add(m);return m}
 function beam(group,name,a,b,r,material){const v1=new THREE.Vector3(...a),v2=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(v2,v1);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),material);m.position.copy(v1).add(v2).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.name=name;group.add(m);return m}
@@ -117,7 +150,28 @@ for(let z=-4.4;z<=4.5;z+=2.2){cyl(layers.posts,'Existing central wooden roof pos
 [-2.8,0,2.8].forEach((x,i)=>{cyl(layers.water,'Water line '+(i+1),x,1.12,0,.055,9.4,blue).rotation.x=Math.PI/2;for(let z=-4.2;z<=4.2;z+=1.4){beam(layers.water,'Drinker dropper',[x,1.1,z],[x, .82,z],.025,blue);cyl(layers.water,'Nipple drinker',x,.78,z,.07,.09,blue)}});
 box(layers.storage,'Central feed storage station',0,1.25,-4.35,1.5,1.6,1.05,green);box(layers.storage,'Feed station lid',0,2.1,-4.35,1.65,.12,1.2,dark);
 box(layers.control,'Protected control enclosure',2.6,1.55,4.35,.85,1.05,.35,violet);box(layers.control,'Control mounting stand',2.6,.75,4.35,.12,1.5,.12,wood);
-const grid=new THREE.GridHelper(22,22,0x334455,0x202d39);grid.position.y=-.27;scene.add(grid);
+
+// Additional visible 3D construction detail: roof framing, ridge vent and corrugated-sheet ribs.
+for(let z=-4.6;z<=4.61;z+=1.15){
+  beam(layers.building,'Roof rafter left',[-3.85,3.78,z],[0,5.62,z],.045,steel);
+  beam(layers.building,'Roof rafter right',[0,5.62,z],[3.85,3.78,z],.045,steel);
+}
+for(let x=-3.7;x<=3.71;x+=.42){
+  const y=5.68-Math.abs(x)*.49;
+  beam(layers.building,'Roof corrugation rib',[x,y,-4.9],[x,y,4.9],.018,steel);
+}
+box(layers.building,'Ridge ventilation cap',0,5.76,0,.42,.12,9.5,steel);
+box(layers.building,'Ridge vent opening',0,5.62,0,.12,.06,9.25,dark);
+// Trough lips and individual feeder points make the four feed routes readable in the model.
+[-2.7,-.9,.9,2.7].forEach((x,i)=>{
+  box(layers.feed,'Feed trough left rim',x-.14,.73,0,.035,.12,9.1,dark);
+  box(layers.feed,'Feed trough right rim',x+.14,.73,0,.035,.12,9.1,dark);
+  for(let z=-4.1;z<=4.11;z+=1.35){
+    cyl(layers.feed,'Feed access pan',x,.53,z,.19,.07,gold);
+  }
+});
+
+const grid=new THREE.GridHelper(22,22,0xb1c3d2,0xd1dce5);grid.position.y=-.27;scene.add(grid);
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
 const descriptions={
  'Floor slab':'Existing floor is shown as a simple slab. Inspect cracks, drainage, cleanability and moisture before choosing bedding or floor repairs.',
@@ -129,13 +183,13 @@ const descriptions={
  'Central feed storage station':'Conceptual feed store at the central service end. Keep feed dry, sealed and protected from rodents; make it accessible for safe refill.',
  'Protected control enclosure':'Reserved low-voltage control area near the entrance. Use suitable enclosure, fusing and cable protection; mains work belongs to a qualified electrician.'
 };
-function selectObject(o){selected=o;document.getElementById('part-title').textContent=o?.name||'Whole poultry house';document.getElementById('part-desc').textContent=descriptions[o?.name]||'Part of the proposed '+(o?.parent===layers.feed?'feed':o?.parent===layers.water?'water':'house')+' layout. Confirm exact dimensions and manufacturer requirements before fabrication.'}
+function selectObject(o){selected=o;document.getElementById('part-title').textContent=o?.name||'Whole poultry house';document.getElementById('part-desc').textContent=descriptions[o?.name]||'A detailed 3D part of the proposed '+(o?.parent===layers.feed?'feed':o?.parent===layers.water?'water':'building')+' system. Confirm exact dimensions and manufacturer requirements before fabrication.'}
 renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(root.children.flatMap(g=>g.children),true)[0];if(hit)selectObject(hit.object)});
 document.querySelectorAll('[data-layer]').forEach(el=>el.addEventListener('change',()=>layers[el.dataset.layer].visible=el.checked));
-document.getElementById('reset').onclick=()=>{camera.position.set(12,10,14);controls.target.set(0,2.4,0);controls.update()};
+document.getElementById('reset').onclick=()=>{camera.position.set(13,10.5,16);controls.target.set(0,2.4,0);controls.update()};
 document.getElementById('topview').onclick=()=>{camera.position.set(0,19,.01);controls.target.set(0,0,0);controls.update()};
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
 function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
-function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+const cinematicStart=performance.now();function animate(){requestAnimationFrame(animate);if(performance.now()-cinematicStart>9500)controls.autoRotate=false;controls.update();renderer.render(scene,camera)}animate();
 </script>
 </body></html>
