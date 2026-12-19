@@ -80,7 +80,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
 <aside class="side" id="project-sidebar">
  <div class="brand"><div class="mark">K</div><div><strong>KIYA 500</strong><small>POULTRY HOUSE SYSTEM</small></div></div>
  <div class="nav"><div class="navlabel">PROJECT</div>
-  <button class="active" data-target="overview"><span>◫</span> Overview</button>
+  <button class="active" data-target="overview" aria-current="location"><span>◫</span> Overview</button>
   <button data-target="systems"><span>⌘</span> Systems layout</button>
   <button data-target="plan"><span>◈</span> Final system plan</button>
   <button data-target="materials"><span>▤</span> Materials & DIY</button>
@@ -101,7 +101,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
   <div class="viewer-wrap">
    <section class="viewer">
     <div class="view-head"><div><b id="viewer-title">3D HOUSE EXPLORER</b><br><small>Drag to orbit · scroll to zoom · right-drag to pan</small></div><div class="tag">MODEL SCALE: CONCEPTUAL</div></div>
-    <div class="model-select" id="model-select"><button class="active" data-model="house">Whole house</button><button data-model="feed">Feeding system</button><button data-model="water">Watering system</button><button data-model="brood">Brooding area</button><button data-model="control">ESP32 control</button><button data-model="eggs">Egg handling</button></div>
+    <div class="model-select" id="model-select" role="group" aria-label="Choose 3D model"><button class="active" data-model="house" aria-pressed="true">Whole house</button><button data-model="feed" aria-pressed="false">Feeding system</button><button data-model="water" aria-pressed="false">Watering system</button><button data-model="brood" aria-pressed="false">Brooding area</button><button data-model="control" aria-pressed="false">ESP32 control</button><button data-model="eggs" aria-pressed="false">Egg handling</button></div>
     <div class="model-caption" id="model-caption">Whole building view: existing shell, closed gable roof, ridge posts, four feed routes, three water lines, external feed hopper, chick-stage brooding zone and optional layer-stage egg station.</div>
     <div class="model-detail-panel" id="model-detail-panel" aria-live="polite">
      <article><small>STRUCTURE & DIMENSIONS</small><span id="model-detail-structure">10 m × 8 m existing shell; one continuous gable roof with two slopes and a closed ridge running along the 10 m axis.</span></article>
@@ -456,7 +456,7 @@ function showModel(name){
  const isHouse=name==='house';
  root.visible=isHouse;
  Object.values(standalone).forEach(g=>g.visible=!isHouse&&g.name===name);
- document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('active',b.dataset.model===name));
+ document.querySelectorAll('[data-model]').forEach(b=>{const active=b.dataset.model===name;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
  document.getElementById('viewer-title').textContent=modelInfo[name][0];
  document.getElementById('model-caption').textContent=modelInfo[name][1];
  const detail=modelDetails[name];
@@ -570,7 +570,7 @@ document.getElementById('section-toggle').onclick=()=>{
  document.getElementById('section-toggle').textContent=sectionCut?'Restore section':'Section cut';
 };
 const mobileMenu=document.getElementById('mobile-menu-toggle');const projectSidebar=document.getElementById('project-sidebar');mobileMenu.onclick=()=>{const open=projectSidebar.classList.toggle('mobile-open');mobileMenu.setAttribute('aria-expanded',String(open));mobileMenu.textContent=open?'✕ Close':'☰ Menu'};
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');projectSidebar.classList.remove('mobile-open');mobileMenu.setAttribute('aria-expanded','false');mobileMenu.textContent='☰ Menu';document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>{x.classList.remove('active');x.removeAttribute('aria-current')});b.classList.add('active');b.setAttribute('aria-current','location');projectSidebar.classList.remove('mobile-open');mobileMenu.setAttribute('aria-expanded','false');mobileMenu.textContent='☰ Menu';document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
 function resize(){const w=Math.max(host.clientWidth,1),h=Math.max(host.clientHeight,1);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);else window.addEventListener('resize',resize);
 let cinematicUntil=0;function animate(){requestAnimationFrame(animate);if(cinematicUntil&&performance.now()>cinematicUntil){controls.autoRotate=false;cinematicUntil=0}controls.update();renderer.render(scene,camera)}document.getElementById('cinematic').onclick=()=>{const current=document.querySelector('[data-model].active')?.dataset.model||'house';showModel(current);controls.autoRotate=true;controls.autoRotateSpeed=.65;cinematicUntil=performance.now()+12000};animate();
  }catch(error){
