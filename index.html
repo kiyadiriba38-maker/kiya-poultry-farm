@@ -225,9 +225,11 @@ box(layers.brood,'Brooding zone floor marker',0,.015,-3.65,7.2,.025,2.1,mat('#d7
 for(const x of [-3.5,-2.8,-2.1,-1.4,-.7,0,.7,1.4,2.1,2.8,3.5])box(layers.brood,'Removable chick-zone partition',x,.48,-4.55,.055,.95,.07,wood);
 box(layers.brood,'Chick guard panel',0,.35,-2.55,7.1,.7,.08,gold);
 for(const x of [-2.4,0,2.4]){cyl(layers.brood,'Chick feeder',x,.42,-3.65,.24,.48,gold);cyl(layers.brood,'Chick drinker',x,.22,-2.95,.22,.28,blue);}
-box(layers.eggs,'Egg collection work table',-2.75,.82,3.85,1.5,.12,.85,steel);
-for(let i=0;i<3;i++)box(layers.eggs,'Clean egg collection crate',-3.15+i*.4,.45,3.85,.32,.45,.55,green);
-box(layers.eggs,'Egg handling washable back panel',-2.75,1.35,4.27,1.55,.9,.06,wall);
+box(layers.eggs,'Egg handling work table',-5.0,.82,3.8,1.5,.12,.85,steel);
+for(let i=0;i<3;i++)box(layers.eggs,'Clean egg collection crate',-5.4+i*.4,.45,3.8,.32,.45,.55,green);
+box(layers.eggs,'Egg handling washable back panel',-5.0,1.35,4.22,1.55,.9,.06,wall);
+for(const z of [3.35,4.25])beam(layers.eggs,'Egg station canopy support',[-5.8,2.15,z],[-4.2,2.15,z],.045,steel);
+box(layers.eggs,'Egg station weather canopy',-5.0,2.2,3.8,1.9,.09,1.15,roof);
 
 // Trough lips and individual feeder points make the four feed routes readable in the model.
 [-2.7,-.9,.9,2.7].forEach((x,i)=>{
