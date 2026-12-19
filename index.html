@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1118">
+<title>KIYA 500 — Poultry House Engineering</title>
+<style>
+:root{--bg:#0b1016;--panel:#111923;--panel2:#151f2b;--line:#253342;--muted:#91a0b1;--text:#edf3f8;--gold:#e8b45b;--blue:#65b9ee;--green:#78c69a;--red:#e68c75}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;color:inherit;cursor:pointer}a{color:var(--gold);text-decoration:none}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{background:#0e151e;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;gap:11px;align-items:center;padding:0 8px}.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#e8b45b,#956b30);display:grid;place-items:center;color:#17130c;font-weight:900}.brand strong{display:block;letter-spacing:.12em;font-size:13px}.brand small{color:var(--muted);font-size:11px}.navlabel{font-size:10px;letter-spacing:.15em;color:#738296;padding:0 10px;margin-bottom:6px}.nav button{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;color:#aebbc8;margin:2px 0}.nav button.active,.nav button:hover{background:#1a2734;color:#fff}.nav button span{display:inline-block;width:23px;color:var(--gold)}.side-note{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px}.side-note b{color:var(--text);display:block;margin-bottom:5px}.main{min-width:0}.top{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:var(--text)}.status{border:1px solid #315443;color:#91d4ac;background:#14271f;padding:6px 10px;border-radius:99px;font-size:11px}.content{padding:26px 28px 60px;max-width:1600px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}.eyebrow{color:var(--gold);letter-spacing:.17em;font-size:10px;font-weight:700}.heading h1{font-size:27px;letter-spacing:-.04em;margin:4px 0}.heading p{margin:0;color:var(--muted)}.tag{font-size:11px;color:#b6c3d0;border:1px solid var(--line);padding:7px 10px;border-radius:8px;white-space:nowrap}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.metric small{color:var(--muted)}.metric strong{display:block;font-size:21px;margin:5px 0 1px}.metric em{font-style:normal;color:#8493a4;font-size:11px}.viewer-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}.viewer{background:#0d151e;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.view-head{height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.view-head b{font-size:13px}.view-head small{color:var(--muted)}#scene{height:440px;width:100%;display:block;position:relative}#scene canvas{display:block;width:100%;height:100%}.view-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.view-tools{display:flex;gap:6px}.view-tools button,.mini-btn{background:#1a2633;border:1px solid #304052;border-radius:7px;padding:6px 9px;font-size:11px}.view-tools button:hover,.mini-btn:hover{border-color:var(--gold)}.inspect{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.inspect h3{font-size:13px;margin:0 0 4px}.inspect p{color:var(--muted);font-size:12px;margin:0 0 15px}.layer{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid #24313e;font-size:12px}.layer label{display:flex;gap:8px;align-items:center;cursor:pointer}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.layer input{accent-color:var(--gold)}.detail{border-top:1px solid var(--line);margin-top:14px;padding-top:13px}.detail small{color:var(--muted);font-size:10px;letter-spacing:.1em}.detail h4{margin:5px 0;font-size:14px}.detail p{margin:0;color:#a8b5c2}.section{margin-top:28px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}.section h2{font-size:18px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.card .num{font-size:10px;color:var(--gold);letter-spacing:.15em}.card h3{font-size:14px;margin:6px 0}.card p{font-size:12px;color:var(--muted);margin:0}.card ul{padding-left:17px;color:#b5c1cc;font-size:12px;margin:10px 0 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:500}.table td:last-child{color:#cbd5df}.notice{padding:13px 15px;border:1px solid #66502d;background:#211b12;color:#d9c49e;border-radius:10px;font-size:12px;margin-top:14px}.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.step{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}.step i{font-style:normal;width:25px;height:25px;flex:0 0 25px;border-radius:7px;background:#2b2418;color:var(--gold);display:grid;place-items:center;font-size:11px}.step b{font-size:12px}.step p{margin:3px 0 0;color:var(--muted);font-size:11px}.footer{border-top:1px solid var(--line);margin-top:35px;padding-top:17px;color:#718093;font-size:11px;display:flex;justify-content:space-between;gap:12px}.mobile-menu{display:none}
+@media(max-width:1050px){.app{grid-template-columns:210px 1fr}.viewer-wrap{grid-template-columns:1fr}.inspect{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}.inspect h3,.inspect>p{grid-column:1/-1}.detail{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.app{display:block}.side{display:none}.top{height:58px;padding:0 16px}.content{padding:20px 14px 40px}.heading{display:block}.heading .tag{display:inline-block;margin-top:12px}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:18px}#scene{height:340px}.view-foot{align-items:flex-start;flex-direction:column}.cards,.two-col,.steps{grid-template-columns:1fr}.inspect{display:block}.footer{display:block}.footer span{display:block;margin:4px 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="mark">K</div><div><strong>KIYA 500</strong><small>POULTRY HOUSE SYSTEM</small></div></div>
+ <div class="nav"><div class="navlabel">PROJECT</div>
+  <button class="active" data-target="overview"><span>◫</span> Overview</button>
+  <button data-target="systems"><span>⌘</span> Systems layout</button>
+  <button data-target="materials"><span>▤</span> Materials & DIY</button>
+  <button data-target="build"><span>⚒</span> Assembly guide</button>
+ </div>
+ <div class="side-note"><b>Design principle</b>Keep the existing building. Fabricate locally wherever practical; purchase specialist parts where reliability and safety matter.</div>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb">KIYA PROJECTS&nbsp; / &nbsp;<b>KIYA 500</b></div><div class="status">● CONCEPT DESIGN · NOT FOR CONSTRUCTION</div></header>
+ <div class="content" id="overview">
+  <div class="heading"><div><div class="eyebrow">POULTRY FARM ENGINEERING / 01</div><h1>KIYA 500 — House systems</h1><p>Interactive concept model of the existing poultry building and its proposed equipment layout.</p></div><div class="tag">SEND A FA · ETHIOPIA</div></div>
+  <div class="metrics">
+   <div class="metric"><small>Existing building footprint</small><strong>80 m²</strong><em>8 m × 10 m</em></div>
+   <div class="metric"><small>Initial planning target</small><strong>500 birds</strong><em>Capacity requires local verification</em></div>
+   <div class="metric"><small>Feed distribution</small><strong>4 routes</strong><em>Longitudinal layout</em></div>
+   <div class="metric"><small>Water distribution</small><strong>3 lines</strong><em>Continuous access required</em></div>
+  </div>
+  <div class="viewer-wrap">
+   <section class="viewer">
+    <div class="view-head"><div><b>3D HOUSE EXPLORER</b><br><small>Drag to orbit · scroll to zoom · right-drag to pan</small></div><div class="tag">MODEL SCALE: CONCEPTUAL</div></div>
+    <div id="scene" aria-label="Interactive 3D poultry house model"></div>
+    <div class="view-foot"><span>Click a visible component to inspect it. Toggle layers on the right.</span><div class="view-tools"><button id="reset">Reset view</button><button id="topview">Top view</button></div></div>
+   </section>
+   <aside class="inspect">
+    <h3>Model layers</h3><p>Show or hide parts of the concept model.</p>
+    <div class="layer"><label><i class="dot" style="background:#aab5c0"></i> Existing building</label><input type="checkbox" checked data-layer="building"></div>
+    <div class="layer"><label><i class="dot" style="background:#e4b45f"></i> Feed system (4)</label><input type="checkbox" checked data-layer="feed"></div>
+    <div class="layer"><label><i class="dot" style="background:#65b9ee"></i> Water system (3)</label><input type="checkbox" checked data-layer="water"></div>
+    <div class="layer"><label><i class="dot" style="background:#c38b62"></i> Central support posts</label><input type="checkbox" checked data-layer="posts"></div>
+    <div class="layer"><label><i class="dot" style="background:#78c69a"></i> Feed storage station</label><input type="checkbox" checked data-layer="storage"></div>
+    <div class="layer"><label><i class="dot" style="background:#a98ce0"></i> Entrance control area</label><input type="checkbox" checked data-layer="control"></div>
+    <div class="detail"><small>SELECTED COMPONENT</small><h4 id="part-title">Whole poultry house</h4><p id="part-desc">Select a component in the 3D model to see its purpose and build notes.</p></div>
+   </aside>
+  </div>
+  <section class="section" id="systems">
+   <div class="section-head"><div><h2>System overview</h2><p>Core arrangement retained from the agreed KIYA 500 concept.</p></div></div>
+   <div class="cards">
+    <article class="card"><div class="num">SYSTEM 01</div><h3>Central feed station</h3><p>A protected central storage and distribution point supplies the four longitudinal feeding routes.</p><ul><li>Use a sealed, dry, pest-resistant store.</li><li>Keep feed protected from moisture and rodents.</li><li>Design access for cleaning and refill.</li></ul></article>
+    <article class="card"><div class="num">SYSTEM 02</div><h3>Four feed routes</h3><p>Four parallel lines distribute feed through the length of the building.</p><ul><li>Use locally fabricated supports where suitable.</li><li>Keep walkways and bird access clear.</li><li>Do not allow a motor cycle to leave birds without feed access.</li></ul></article>
+    <article class="card"><div class="num">SYSTEM 03</div><h3>Three water lines</h3><p>Three longitudinal lines are supplied from the existing tank.</p><ul><li>Water must remain available continuously.</li><li>Include a shutoff and service point for maintenance.</li><li>Flush and clean lines on a routine schedule.</li></ul></article>
+    <article class="card"><div class="num">SYSTEM 04</div><h3>ESP32 monitoring</h3><p>A protected entrance control area is reserved for the controller and low-voltage electronics.</p><ul><li>Keep electronics in a ventilated, splash-resistant enclosure.</li><li>Separate low-voltage wiring from mains wiring.</li><li>Use fuses and strain relief; qualified adult handles mains work.</li></ul></article>
+    <article class="card"><div class="num">EXISTING STRUCTURE</div><h3>Roof support posts</h3><p>The central row of round wooden poles remains part of the existing roof-support structure—not a partition wall.</p><ul><li>Inspect each post, base and roof connection.</li><li>Do not hang heavy tanks or feed loads from the roof frame.</li><li>Use independent supports for equipment.</li></ul></article>
+    <article class="card"><div class="num">EXISTING STRUCTURE</div><h3>Building envelope</h3><p>Existing 8 m × 10 m building with corrugated-metal walls and a symmetrical gable roof.</p><ul><li>Wall height shown conceptually at about 3.7 m.</li><li>Preserve the ridge ventilation opening.</li><li>Verify rain protection, airflow and predator exclusion on site.</li></ul></article>
+   </div>
+  </section>
+  <section class="section" id="materials">
+   <div class="section-head"><div><h2>Build locally, buy selectively</h2><p>Preliminary procurement split. Confirm sizes and prices after measuring the actual building.</p></div></div>
+   <div class="two-col">
+    <article class="card"><h3>DIY / local fabrication candidates</h3><p>Use sound, clean, non-toxic materials and make every part easy to wash and inspect.</p><table class="table"><tr><th>Item</th><th>Approach</th></tr><tr><td>Equipment stands & brackets</td><td>Local timber / metalwork</td></tr><tr><td>Protected feed store frame</td><td>Local carpentry</td></tr><tr><td>Service walkway & guards</td><td>Local fabrication</td></tr><tr><td>Enclosure mounting board</td><td>Locally made, dry location</td></tr><tr><td>Partitions / chick-zone panels</td><td>Removable, cleanable materials</td></tr></table></article>
+    <article class="card"><h3>Specialist parts to purchase</h3><p>Choose components for food safety, durability, correct flow and electrical protection.</p><table class="table"><tr><th>Item</th><th>Reason</th></tr><tr><td>Food-safe PVC / pipe fittings</td><td>Reliable water delivery</td></tr><tr><td>Drinkers / regulators / filters</td><td>Correct bird access & flow</td></tr><tr><td>ESP32 controller & sensors</td><td>Control and monitoring</td></tr><tr><td>Motors, relays, fuses</td><td>Rated electrical components</td></tr><tr><td>Approved cables & enclosures</td><td>Electrical safety</td></tr></table></article>
+   </div>
+   <div class="notice"><b>Important:</b> No prices or exact quantities are invented here. Pipe diameters, feeder spacing, drinker count, tank capacity, motor ratings and material quantities must be calculated after checking the tank, flock type, equipment specifications and site measurements.</div>
+  </section>
+  <section class="section" id="build">
+   <div class="section-head"><div><h2>Practical assembly sequence</h2><p>Measure first, fabricate second, test before birds enter.</p></div></div>
+   <div class="steps">
+    <div class="step"><i>01</i><div><b>Survey the existing building</b><p>Measure inside dimensions, floor condition, wall height, roof opening, door position and every central support post. Photograph defects.</p></div></div>
+    <div class="step"><i>02</i><div><b>Check structure and ventilation</b><p>Have a competent builder inspect the wooden roof supports, metal sheets, drainage, airflow and predator-proofing.</p></div></div>
+    <div class="step"><i>03</i><div><b>Mark the equipment layout</b><p>Mark four feed routes, three water lines, independent support locations and clear service/walking access on the floor.</p></div></div>
+    <div class="step"><i>04</i><div><b>Install the water network</b><p>Fit tank isolation, filtration/regulation as required, three lines and flush points. Leak-test and confirm adequate flow at every drinker.</p></div></div>
+    <div class="step"><i>05</i><div><b>Build feed storage and routes</b><p>Make the central store and supports. Test distribution, cleanability and access before connecting any automated mechanism.</p></div></div>
+    <div class="step"><i>06</i><div><b>Install protected electronics</b><p>Mount the ESP32 and low-voltage parts in the entrance control area. A qualified adult/electrician must handle mains power and protection.</p></div></div>
+    <div class="step"><i>07</i><div><b>Run a full empty-house test</b><p>Check water continuity, feed delivery, sensor readings, fail-safe behavior, cleaning access and backup/manual operation.</p></div></div>
+    <div class="step"><i>08</i><div><b>Prepare for each bird age</b><p>Provide suitable chick-sized feeders/drinkers, dry bedding and appropriate brooding warmth. Get local veterinary or extension advice before stocking.</p></div></div>
+   </div>
+   <div class="notice">This is a concept model, not a certified construction drawing. An 80 m² footprint does not by itself establish that 500 birds can be housed appropriately. Confirm usable floor area, flock type, ventilation and local welfare requirements with an Ethiopian poultry extension officer or veterinarian before deciding stocking numbers.</div>
+  </section>
+  <footer class="footer"><span>KIYA 500 · Poultry House Engineering Concept</span><span>Prepared for planning · Dimensions and equipment positions are illustrative</span></footer>
+ </div>
+</main>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js';
+const host=document.getElementById('scene');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#0d151e');
+const camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,1000);camera.position.set(12,10,14);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,2.4,0);controls.maxPolarAngle=Math.PI*.49;
+scene.add(new THREE.HemisphereLight(0xc8ddf1,0x29313b,2));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(7,13,8);sun.castShadow=true;scene.add(sun);
+const root=new THREE.Group();scene.add(root);const layers={building:new THREE.Group(),feed:new THREE.Group(),water:new THREE.Group(),posts:new THREE.Group(),storage:new THREE.Group(),control:new THREE.Group()};Object.values(layers).forEach(g=>root.add(g));
+const mat=(color,roughness=.75,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,transparent,opacity,side:THREE.DoubleSide});
+const concrete=mat('#4a5662'),wall=mat('#82909d',.8,true,.17),roof=mat('#687783',.8,true,.72),wood=mat('#9b6d4c'),gold=mat('#e5b052'),blue=mat('#58b5e8'),green=mat('#65bd8a'),violet=mat('#a88add'),dark=mat('#253442');
+function box(group,name,x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.name=name;m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
+function cyl(group,name,x,y,z,r,h,material){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),material);m.position.set(x,y,z);m.name=name;m.castShadow=true;group.add(m);return m}
+function beam(group,name,a,b,r,material){const v1=new THREE.Vector3(...a),v2=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(v2,v1);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),material);m.position.copy(v1).add(v2).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.name=name;group.add(m);return m}
+box(layers.building,'Floor slab',0,-.12,0,8,.24,10,concrete);
+for(const x of [-4,4])box(layers.building,'Side wall',x,1.85,0,.12,3.7,10,wall);
+for(const z of [-5,5])box(layers.building,'End wall',0,1.85,z,8,3.7,.12,wall);
+for(const z of [-5,5]){beam(layers.building,'Gable end left',[ -4,3.7,z],[0,5.65,z],.07,wall);beam(layers.building,'Gable end right',[0,5.65,z],[4,3.7,z],.07,wall)}
+beam(layers.building,'Roof left slope',[-4,3.72,-5],[0,5.7,-5],.055,roof);beam(layers.building,'Roof right slope',[0,5.7,-5],[4,3.72,-5],.055,roof);
+beam(layers.building,'Roof left slope',[-4,3.72,5],[0,5.7,5],.055,roof);beam(layers.building,'Roof right slope',[0,5.7,5],[4,3.72,5],.055,roof);
+box(layers.building,'Left roof panel',-2,4.7,0,4.45,.07,10,roof).rotation.z=-Math.atan2(1.98,4);
+box(layers.building,'Right roof panel',2,4.7,0,4.45,.07,10,roof).rotation.z=Math.atan2(1.98,4);
+for(let z=-4.4;z<=4.5;z+=2.2){cyl(layers.posts,'Existing central wooden roof post',0,1.85,z,.13,3.7,wood);beam(layers.posts,'Roof support cross member',[-3.7,3.65,z],[3.7,3.65,z],.07,wood)}
+// Four feed routes with visible shallow troughs and support legs
+[-2.7,-.9,.9,2.7].forEach((x,i)=>{box(layers.feed,'Feed line '+(i+1),x,.62,0,.24,.16,9.1,gold);for(let z=-4;z<=4;z+=2)cyl(layers.feed,'Feed line stand',x,.3,z,.035,.6,wood)});
+[-2.8,0,2.8].forEach((x,i)=>{cyl(layers.water,'Water line '+(i+1),x,1.12,0,.055,9.4,blue).rotation.x=Math.PI/2;for(let z=-4.2;z<=4.2;z+=1.4){beam(layers.water,'Drinker dropper',[x,1.1,z],[x, .82,z],.025,blue);cyl(layers.water,'Nipple drinker',x,.78,z,.07,.09,blue)}});
+box(layers.storage,'Central feed storage station',0,1.25,-4.35,1.5,1.6,1.05,green);box(layers.storage,'Feed station lid',0,2.1,-4.35,1.65,.12,1.2,dark);
+box(layers.control,'Protected control enclosure',2.6,1.55,4.35,.85,1.05,.35,violet);box(layers.control,'Control mounting stand',2.6,.75,4.35,.12,1.5,.12,wood);
+const grid=new THREE.GridHelper(22,22,0x334455,0x202d39);grid.position.y=-.27;scene.add(grid);
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
+const descriptions={
+ 'Floor slab':'Existing floor is shown as a simple slab. Inspect cracks, drainage, cleanability and moisture before choosing bedding or floor repairs.',
+ 'Side wall':'Existing corrugated-metal wall. Check sharp edges, gaps, rain entry, predator access and safe ventilation.',
+ 'End wall':'Existing end wall. The entrance and service layout must be measured on site.',
+ 'Roof left slope':'Existing symmetrical gable roof, represented schematically. Confirm sheet condition and structural connections.',
+ 'Roof right slope':'Existing symmetrical gable roof, represented schematically. Keep the ridge ventilation opening protected from rain and pests.',
+ 'Existing central wooden roof post':'Existing round timber roof-support post. It is structural; do not cut, move, drill or use it as an equipment hanger without a qualified structural assessment.',
+ 'Central feed storage station':'Conceptual feed store at the central service end. Keep feed dry, sealed and protected from rodents; make it accessible for safe refill.',
+ 'Protected control enclosure':'Reserved low-voltage control area near the entrance. Use suitable enclosure, fusing and cable protection; mains work belongs to a qualified electrician.'
+};
+function selectObject(o){selected=o;document.getElementById('part-title').textContent=o?.name||'Whole poultry house';document.getElementById('part-desc').textContent=descriptions[o?.name]||'Part of the proposed '+(o?.parent===layers.feed?'feed':o?.parent===layers.water?'water':'house')+' layout. Confirm exact dimensions and manufacturer requirements before fabrication.'}
+renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(root.children.flatMap(g=>g.children),true)[0];if(hit)selectObject(hit.object)});
+document.querySelectorAll('[data-layer]').forEach(el=>el.addEventListener('change',()=>layers[el.dataset.layer].visible=el.checked));
+document.getElementById('reset').onclick=()=>{camera.position.set(12,10,14);controls.target.set(0,2.4,0);controls.update()};
+document.getElementById('topview').onclick=()=>{camera.position.set(0,19,.01);controls.target.set(0,0,0);controls.update()};
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script>
+</body></html>
