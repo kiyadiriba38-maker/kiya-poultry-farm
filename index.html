@@ -345,9 +345,9 @@ function addBolt(g,name,x,y,z,r=.025){cyl(g,name,x,y,z,r,.035,steel)}
 function addPipeClip(g,name,x,y,z){const c=new THREE.Mesh(new THREE.TorusGeometry(.09,.018,6,14),steel);c.position.set(x,y,z);c.rotation.x=Math.PI/2;c.name=name;g.add(c)}
 // Whole-house details: roof sheet ribs, ridge closure, fascia, gutters, post shoes and wall ventilation.
 for(const x of [-4.16,4.16]){
-  beam(layers.building,'Roof fascia',[x,3.34,-5.42],[x,3.34,5.42],.065,dark);
-  beam(layers.building,'Rain gutter',[x,3.28,-5.35],[x,3.28,5.35],.045,steel);
-  beam(layers.building,'Downpipe',[x,1.7,4.9],[x,3.25,4.9],.035,steel);
+  beam(layers.building,'Roof fascia',[x,3.58,-5.42],[x,3.58,5.42],.065,dark);
+  beam(layers.building,'Rain gutter',[x,3.49,-5.35],[x,3.49,5.35],.045,steel);
+  beam(layers.building,'Downpipe',[x,1.7,4.9],[x,3.49,4.9],.035,steel);
 }
 for(const z of [-5.05,5.05]){
   beam(layers.building,'Gable ridge trim',[0,5.88,z],[0,5.88,z+.03],.07,steel);
@@ -437,7 +437,7 @@ const modelDetails={
  house:["10 m long × 8 m wide; wall height provisionally 3.5–4 m. Single continuous gable roof: ridge follows the 10 m length, two slopes span the 8 m width, closed ridge cap and overhangs.","Full shell, corrugated wall and roof surfaces, gable ends, rafters, ridge beam/cap, central timber posts, rain edges, ventilation openings, four feed routes, three water lines, external feed hopper, ESP32 enclosure, brooding zone and egg-handling station.","This is a proposed reconstruction, not a measured survey. Roof pitch, timber sections, joints, post spacing, openings and equipment clearances are assumptions. Confirm structural capacity with a competent builder."],
  feed:["Four parallel longitudinal feeding routes in the 10 m building; central dry feed storage is designed externally near the service end. Exact line spacing remains adjustable.","External sealed hopper, lid, inspection hatch, outlet collar, distribution manifold, four troughs, side guards, access pans, supports, clamps and refill platform.","Food-contact parts must be poultry/food safe and cleanable. Confirm feeder capacity and spacing for the chosen bird type. Manual filling is the initial low-cost concept."],
  water:["Three longitudinal drinking-water lines supplied from the existing tank. Pipe size, line spacing and drinker count are not yet specified.","Tank, lid, isolation valve, filter housing and bowl, pressure regulator, gauge, header, three pipes, nipple droppers, clips and flush valves.","Water must remain continuously available. Confirm tank elevation, pressure, water quality, pipe compatibility and manufacturer drinker spacing before installation."],
- brood:["Removable brooding zone at one end of the building; size changes with chick number and age.","Framed removable partitions, access gate, chick guard, starter feeder trays, chick drinkers, catch trays and bedding area.","Final area and equipment counts require a husbandry plan. Suitable brooding warmth is still required even though temperature automation is excluded from this website."],
+ brood:["Removable brooding zone at one end of the building; size changes with chick number and age.","Framed removable partitions, access gate, chick guard, starter feeder trays, chick drinkers, catch trays and bedding area.","Final area and equipment counts require a husbandry plan. Suitable brooding warmth is still required and must be safely managed."],
  control:["Protected low-voltage control point near the entrance; proposed monitoring-first arrangement.","Splash-resistant enclosure, door, ESP32 board, USB connector, DIN rail, terminals, fuse/protection module, cable glands, status LEDs and sensor cables.","Select components and ratings from actual loads and wiring design. Keep low voltage separated from mains; qualified adult/electrician handles mains work."],
  eggs:["Separate layer-stage station; use only if the flock is intended for egg production.","Nest compartments, dividers, sloped roofs, bedding mats, entrance lips, collection shelves, roller guides, sorting surface and clean crates.","Nest quantity and dimensions depend on bird type and husbandry guidance. Keep the collection area clean and separate from feed dust and wet zones."]
 };
