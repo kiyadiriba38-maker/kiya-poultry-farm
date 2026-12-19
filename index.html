@@ -42,6 +42,20 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
 .heading h1{color:#14283d}
 @media(max-width:700px){#scene{height:390px}.top{background:rgba(255,255,255,.7)}}
 
+
+.model-select{display:flex;gap:7px;flex-wrap:wrap;padding:12px 14px;background:rgba(255,255,255,.48);border-bottom:1px solid rgba(139,160,181,.2)}
+.model-select button{border:1px solid rgba(139,160,181,.3);background:rgba(255,255,255,.72);color:#53697d;border-radius:999px;padding:7px 11px;font-size:11px}
+.model-select button.active{background:#18344b;color:#fff;border-color:#18344b;box-shadow:0 5px 16px rgba(24,52,75,.15)}
+.model-caption{padding:9px 15px;background:rgba(245,249,252,.8);border-bottom:1px solid rgba(139,160,181,.17);font-size:11px;color:#5f7488}
+.plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.plan-card{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 28px rgba(38,67,94,.06);border-radius:13px;padding:16px}
+.plan-card h3{margin:4px 0 6px;font-size:14px;color:#17283a}
+.plan-card p,.plan-card li{font-size:12px;color:#62778b}
+.plan-card ul{padding-left:18px;margin:8px 0 0}
+.plan-kicker{font-size:10px;letter-spacing:.12em;color:#a56d20;font-weight:700}
+.plan-tag{display:inline-block;margin-top:9px;padding:4px 8px;border-radius:99px;background:#edf3f8;color:#53697d;font-size:10px}
+@media(max-width:700px){.plan-grid{grid-template-columns:1fr}.model-select{overflow-x:auto;flex-wrap:nowrap}.model-select button{white-space:nowrap}}
+
 </style>
 </head>
 <body>
@@ -51,6 +65,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
  <div class="nav"><div class="navlabel">PROJECT</div>
   <button class="active" data-target="overview"><span>◫</span> Overview</button>
   <button data-target="systems"><span>⌘</span> Systems layout</button>
+  <button data-target="plan"><span>◈</span> Final system plan</button>
   <button data-target="materials"><span>▤</span> Materials & DIY</button>
   <button data-target="build"><span>⚒</span> Assembly guide</button>
  </div>
@@ -68,7 +83,9 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
   </div>
   <div class="viewer-wrap">
    <section class="viewer">
-    <div class="view-head"><div><b>3D HOUSE EXPLORER</b><br><small>Drag to orbit · scroll to zoom · right-drag to pan</small></div><div class="tag">MODEL SCALE: CONCEPTUAL</div></div>
+    <div class="view-head"><div><b id="viewer-title">3D HOUSE EXPLORER</b><br><small>Drag to orbit · scroll to zoom · right-drag to pan</small></div><div class="tag">MODEL SCALE: CONCEPTUAL</div></div>
+    <div class="model-select" id="model-select"><button class="active" data-model="house">Whole house</button><button data-model="feed">Feeding system</button><button data-model="water">Watering system</button><button data-model="brood">Brooding area</button><button data-model="control">ESP32 control</button><button data-model="eggs">Egg handling</button></div>
+    <div class="model-caption" id="model-caption">Whole building view: the original building, four feed routes, three water lines and central support posts.</div>
     <div id="scene" aria-label="Interactive 3D poultry house model"></div>
     <div class="view-foot"><span>Click a visible component to inspect it. Toggle layers on the right.</span><div class="view-tools"><button id="cinematic">Cinematic view</button><button id="reset">Reset view</button><button id="topview">Top view</button></div></div>
    </section>
@@ -94,6 +111,20 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
     <article class="card"><div class="num">EXISTING STRUCTURE</div><h3>Building envelope</h3><p>Existing 8 m × 10 m building with corrugated-metal walls and a symmetrical gable roof.</p><ul><li>Wall height shown conceptually at about 3.7 m.</li><li>Preserve the ridge ventilation opening.</li><li>Verify rain protection, airflow and predator exclusion on site.</li></ul></article>
    </div>
   </section>
+ 
+  <section class="section" id="plan">
+   <div class="section-head"><div><h2>Final operating plan — what to build</h2><p>Low-cost first phase, with specialist equipment bought where reliability matters.</p></div></div>
+   <div class="plan-grid">
+    <article class="plan-card"><div class="plan-kicker">01 · FEEDING — PHASE 1</div><h3>Central dry store + four manual feeder routes</h3><p>Build one sealed, dry feed store at the service end. Use it to refill four longitudinal feeder routes manually at first. Choose feeder troughs or pan feeders rated by their manufacturer for the bird age and flock size.</p><ul><li>DIY: store frame, raised stand, covers and feeder supports.</li><li>Buy: food-safe feeders and any proprietary moving parts.</li><li>Do not build a motorized auger yet. It adds cost and needs careful metering; leave space for a later upgrade if manual filling proves too demanding.</li><li>Keep feed available throughout the day and prevent wet or contaminated feed.</li></ul><span class="plan-tag">Recommended starting setup: manual, low-cost</span></article>
+    <article class="plan-card"><div class="plan-kicker">02 · WATERING — ALWAYS AVAILABLE</div><h3>Tank → filter → regulator → three drinker lines</h3><p>Use the existing tank as the source. Run one main supply to a filter and pressure regulator, then branch into three longitudinal lines. Fit isolation valves and a flush point at the end of each line.</p><ul><li>Buy: correct nipple drinkers, regulator and filter compatible with the tank height and flock.</li><li>DIY: independent pipe supports and accessible service brackets.</li><li>Use a float valve only where it is suitable for the tank arrangement.</li><li>Never put drinking water on a timer or allow an automated system to shut it off.</li><li>Test flow at the far end of all three lines before birds arrive.</li></ul><span class="plan-tag">Recommended: gravity-fed if tank head/pressure is adequate</span></article>
+    <article class="plan-card"><div class="plan-kicker">03 · BROODING — DAY-OLD CHICKS</div><h3>Removable chick zone at one end</h3><p>Make a cleanable, adjustable partition so the chick area can expand as birds grow. Use chick-sized feeders and drinkers first, then transition to the adult lines gradually.</p><ul><li>DIY: removable panels, chick guard and washable supports.</li><li>Buy: suitable chick feeders/drinkers and a safe, approved brooding heat source.</li><li>Keep bedding dry and check chicks frequently.</li><li>Brooding warmth is essential even though temperature sensors/automation are not part of this website.</li></ul><span class="plan-tag">Separate chick equipment required</span></article>
+    <article class="plan-card"><div class="plan-kicker">04 · ESP32 — MONITORING FIRST</div><h3>Protected low-voltage control box</h3><p>Start with monitoring and alerts rather than allowing an untested controller to operate critical equipment automatically.</p><ul><li>Monitor water availability/flow and feed-store level if appropriate sensors are selected.</li><li>Keep manual bypass and direct human checks.</li><li>Use fused low-voltage circuits and a splash-resistant enclosure.</li><li>Any mains wiring or motor installation must be done by a qualified electrician with adult supervision.</li></ul><span class="plan-tag">Monitoring first; automation after testing</span></article>
+    <article class="plan-card"><div class="plan-kicker">05 · LAYER STAGE — IF KEEPING LAYERS</div><h3>Nest boxes + manual egg collection</h3><p>For the laying stage, provide suitable nest boxes and a clean collection route. Begin with manual collection and clean, protected egg storage; do not add a powered conveyor unless the flock scale and budget justify it.</p><ul><li>DIY: sturdy, cleanable nest-box frame and collection shelves.</li><li>Buy: suitable nest liners or commercial nest components if needed.</li><li>Keep eggs away from feed dust, manure and direct sunlight.</li></ul><span class="plan-tag">Layer-stage equipment; not for broilers</span></article>
+    <article class="plan-card"><div class="plan-kicker">06 · BEFORE BUILDING</div><h3>Measure and validate the house</h3><p>Do not order pipe, feeder or drinker quantities from this concept model. First verify the actual structure and the intended bird type.</p><ul><li>Measure the exact inside floor area and usable space around posts.</li><li>Check roof supports, floor drainage, ventilation, rain entry and predator proofing.</li><li>Confirm stocking density and feeder/drinker capacity with an Ethiopian poultry extension officer or veterinarian.</li><li>Only then produce dimensioned fabrication drawings and an ETB bill of materials.</li></ul><span class="plan-tag">Required site survey</span></article>
+   </div>
+   <div class="notice"><b>Important distinction:</b> The original four feed routes and three water lines remain the layout concept. The feeding recommendation is manual refill for the first build to minimize cost and failure points. The water system is designed for continuous availability. The exact number and spacing of feeders/drinkers depend on the selected equipment and bird type, not on an arbitrary drawing scale.</div>
+  </section>
+
   <section class="section" id="materials">
    <div class="section-head"><div><h2>Build locally, buy selectively</h2><p>Preliminary procurement split. Confirm sizes and prices after measuring the actual building.</p></div></div>
    <div class="two-col">
@@ -171,6 +202,87 @@ box(layers.building,'Ridge vent opening',0,5.62,0,.12,.06,9.25,dark);
   }
 });
 
+
+/* Independent, switchable system models. These are isolated views, not merely hidden layers. */
+const standalone={};
+function group(name){const g=new THREE.Group();g.name=name;scene.add(g);standalone[name]=g;return g}
+function base(g,w,d){box(g,'Model display plinth',0,-.18,0,w,.25,d,concrete)}
+// Feed: storage hopper, four separate feed tracks, pans and manual refill arrangement.
+{
+ const g=group('feed');base(g,8,7);
+ box(g,'Feed storage cabinet',0,1.35,-2.35,1.7,2.5,1.35,green);
+ box(g,'Storage lid',0,2.65,-2.35,1.85,.15,1.5,dark);
+ for(let i=0;i<4;i++){const x=-2.7+i*1.8;
+  beam(g,'Manual refill chute',[-.5,2.05,-1.75],[x,1.25,-.9],.09,gold);
+  box(g,'Feeder trough '+(i+1),x,.52,1.05,.32,.22,4.8,gold);
+  for(let z=-.8;z<=2.81;z+=1.2){cyl(g,'Feeder access pan',x,.35,z,.22,.08,gold);beam(g,'Feeder support leg',[x,.45,z],[x,.08,z],.025,wood)}
+ }
+ box(g,'Refill service platform',0,.1,-2.35,2.5,.15,2.1,steel);
+}
+// Water: source tank, service train, header and three independent drinker lines.
+{
+ const g=group('water');base(g,8,8);
+ cyl(g,'Existing water tank',0,2.0,-3.0,1.05,2.5,blue);
+ cyl(g,'Tank lid',0,3.3,-3.0,.45,.12,dark);
+ beam(g,'Main water supply pipe',[0,1.25,-1.9],[0,1.25,-.2],.09,blue);
+ box(g,'Filter housing',0,1.25,-1.25,.35,.7,.35,steel);
+ box(g,'Pressure regulator',.55,1.25,-.35,.55,.42,.42,green);
+ beam(g,'Three-line distribution header',[0,1.25,-.2],[2.9,1.25,-.2],.07,blue);
+ [-2.5,0,2.5].forEach((x,i)=>{
+  beam(g,'Water line '+(i+1),[x,1.05,0],[x,1.05,3.1],.055,blue);
+  for(let z=.2;z<=2.81;z+=.65){beam(g,'Nipple dropper',[x,1.02,z],[x,.72,z],.022,blue);cyl(g,'Nipple drinker',x,.68,z,.07,.1,gold)}
+  box(g,'Line flush valve',x,.35,3.35,.18,.35,.18,green);
+  beam(g,'Independent pipe support',[x,.02,-.1],[x,.95,-.1],.035,wood);
+ });
+}
+// Brooding: movable boundary, chick-sized feeders and drinkers; no temperature automation.
+{
+ const g=group('brood');base(g,7,6);
+ for(let x=-2.6;x<=2.61;x+=.65)box(g,'Removable chick-zone partition',x,.55,-1.9,.06,1.1,.08,wood);
+ box(g,'Chick guard panel',0,.35,-1.35,5.8,.7,.08,gold);
+ for(let x of [-1.8,0,1.8]){cyl(g,'Chick feeder',x,.45,.4,.28,.55,gold);cyl(g,'Chick drinker',x,.25,1.35,.25,.3,blue)}
+ box(g,'Dry bedding area',0,.02,.1,5.4,.08,2.8,mat('#d7c39d'));
+}
+// Control: isolated enclosure, ESP32 board and low-voltage sensor/control terminals.
+{
+ const g=group('control');base(g,5,4);
+ box(g,'Splash-resistant control enclosure',0,1.55,0,2.4,2.5,.65,violet);
+ box(g,'ESP32 controller board',0,1.7,.36,1.35,.12,.12,green);
+ for(let i=0;i<4;i++){cyl(g,'Low-voltage terminal',-.8+i*.53,1.25,.38,.09,.16,gold)}
+ box(g,'Fuse and protection module',0,.95,.38,1.3,.28,.12,steel);
+ for(let i=0;i<3;i++)beam(g,'Sensor cable',[-.85+i*.85,.45,.35],[-1.5+i*1.5,.08,1.3],.025,blue);
+}
+// Layer-stage egg handling: nest banks and manual clean collection route.
+{
+ const g=group('eggs');base(g,7,5);
+ for(let side of [-1,1]){for(let i=0;i<4;i++){const z=-1.35+i*.8;
+  box(g,'Nest box compartment',side*1.65,1.15,z,1.25,1.05,.72,wood);
+  box(g,'Nest entrance lip',side*1.65,.72,z+.38,1.25,.12,.12,gold);
+  box(g,'Egg collection shelf',side*1.65,.48,z+.5,1.35,.08,.45,steel);
+ }}
+ box(g,'Clean egg collection crate',0,.45,1.65,1.1,.65,.8,green);
+}
+const modelInfo={
+ house:['3D HOUSE EXPLORER','Whole building view: the existing building, four feed routes, three water lines and central support posts.'],
+ feed:['3D FEEDING SYSTEM','Standalone model: central dry feed store, manual refill chutes and four separate feeder routes. Motorized auger automation is deferred to keep the first build affordable and reliable.'],
+ water:['3D WATERING SYSTEM','Standalone model: tank, filter, pressure regulator, main supply, three drinker lines and end-of-line flush valves. Water remains available continuously.'],
+ brood:['3D BROODING AREA','Standalone chick-zone model: removable partitions, chick-sized feeders and drinkers, and clean bedding. Suitable brooding warmth is required but temperature automation is not included.'],
+ control:['3D ESP32 CONTROL SYSTEM','Standalone low-voltage concept: protected enclosure, ESP32 board, fuse/protection and sensor terminals. Monitoring first; qualified adult/electrician for mains work.'],
+ eggs:['3D EGG HANDLING SYSTEM','Standalone layer-stage concept: nest-box compartments, collection shelves and clean egg crates. Manual collection first; use only if the flock is a laying flock.']
+};
+function showModel(name){
+ const isHouse=name==='house';
+ root.visible=isHouse;
+ Object.values(standalone).forEach(g=>g.visible=!isHouse&&g.name===name);
+ document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('active',b.dataset.model===name));
+ document.getElementById('viewer-title').textContent=modelInfo[name][0];
+ document.getElementById('model-caption').textContent=modelInfo[name][1];
+ document.querySelectorAll('[data-layer]').forEach(el=>{el.disabled=!isHouse;el.parentElement.style.opacity=isHouse?'1':'.45'});
+ const poses={house:[[13,10.5,16],[0,2.35,0]],feed:[[9,7,10],[0,.8,0]],water:[[9,7,10],[0,1,0]],brood:[[8,6,8],[0,.7,0]],control:[[6,4.5,7],[0,1,0]],eggs:[[8,6,8],[0,.8,0]]};
+ camera.position.set(...poses[name][0]);controls.target.set(...poses[name][1]);controls.autoRotate=true;cinematicUntil=performance.now()+6500;controls.update();selectObject(null);
+}
+document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>showModel(b.dataset.model)));
+
 const grid=new THREE.GridHelper(22,22,0xb1c3d2,0xd1dce5);grid.position.y=-.27;scene.add(grid);
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
 const descriptions={
@@ -186,10 +298,10 @@ const descriptions={
 function selectObject(o){selected=o;document.getElementById('part-title').textContent=o?.name||'Whole poultry house';document.getElementById('part-desc').textContent=descriptions[o?.name]||'A detailed 3D part of the proposed '+(o?.parent===layers.feed?'feed':o?.parent===layers.water?'water':'building')+' system. Confirm exact dimensions and manufacturer requirements before fabrication.'}
 renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(root.children.flatMap(g=>g.children),true)[0];if(hit)selectObject(hit.object)});
 document.querySelectorAll('[data-layer]').forEach(el=>el.addEventListener('change',()=>layers[el.dataset.layer].visible=el.checked));
-document.getElementById('reset').onclick=()=>{camera.position.set(13,10.5,16);controls.target.set(0,2.4,0);controls.update()};
+document.getElementById('reset').onclick=()=>{showModel(document.querySelector('[data-model].active')?.dataset.model||'house')};
 document.getElementById('topview').onclick=()=>{camera.position.set(0,19,.01);controls.target.set(0,0,0);controls.update()};
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
 function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
-let cinematicUntil=performance.now()+9500;function animate(){requestAnimationFrame(animate);if(performance.now()>cinematicUntil)controls.autoRotate=false;controls.update();renderer.render(scene,camera)}document.getElementById('cinematic').onclick=()=>{camera.position.set(13,10.5,16);controls.target.set(0,2.35,0);controls.autoRotate=true;cinematicUntil=performance.now()+12000;controls.update()};animate();
+let cinematicUntil=performance.now()+9500;function animate(){requestAnimationFrame(animate);if(performance.now()>cinematicUntil)controls.autoRotate=false;controls.update();renderer.render(scene,camera)}document.getElementById('cinematic').onclick=()=>{const current=document.querySelector('[data-model].active')?.dataset.model||'house';showModel(current);cinematicUntil=performance.now()+12000};animate();
 </script>
 </body></html>
