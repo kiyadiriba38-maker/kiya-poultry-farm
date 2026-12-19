@@ -246,7 +246,8 @@ for(let z=-5.25;z<=5.26;z+=1.25){
  beam(layers.building,'Rafter tie',[-4,3.35,z],[4,3.35,z],.045,wood);
 }
 for(const x of [-3,-2,-1,1,2,3]){const y=5.72-Math.abs(x)*.5;beam(layers.building,'Roof purlin left',[-Math.abs(x),y,-5.35],[-Math.abs(x),y,5.35],.055,wood);beam(layers.building,'Roof purlin right',[Math.abs(x),y,-5.35],[Math.abs(x),y,5.35],.055,wood);}
-for(let x=-3.9;x<=3.91;x+=.32){const y=5.75-Math.abs(x)*.5;beam(layers.building,'Roof corrugation rib',[x,y,-5.32],[x,y,5.32],.014,steel);}
+// Corrugation ribs run from ridge to eaves, repeated along the 10 m roof length.
+for(let z=-5.25;z<=5.251;z+=.32){beam(layers.building,'Roof corrugation rib',[-4.28,3.58,z],[0,5.72,z],.014,steel);beam(layers.building,'Roof corrugation rib',[0,5.72,z],[4.28,3.58,z],.014,steel);}
 beam(layers.building,'Closed ridge beam',[0,5.72,-5.4],[0,5.72,5.4],.11,wood);
 box(layers.building,'Closed ridge cap',0,5.84,0,.38,.15,10.85,steel);
 for(let z=-4.5;z<=4.51;z+=2.25){cyl(layers.posts,'Existing central wooden roof post',0,2.81,z,.14,5.62,wood);box(layers.posts,'Post base shoe',0,.08,z,.32,.16,.32,dark);}
