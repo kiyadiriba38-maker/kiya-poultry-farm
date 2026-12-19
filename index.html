@@ -189,13 +189,40 @@ async function startViewer(){
   const {OrbitControls}=controlsModule;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#e9f1f8');
 const camera=new THREE.PerspectiveCamera(45,host.clientWidth/host.clientHeight,.1,1000);camera.position.set(13,10.5,16);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(Math.max(host.clientWidth,1),Math.max(host.clientHeight,1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.appendChild(renderer.domElement);viewerStatus.hidden=true;
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(Math.max(host.clientWidth,1),Math.max(host.clientHeight,1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.setClearColor('#e9f1f8');host.appendChild(renderer.domElement);viewerStatus.hidden=true;
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=true;controls.screenSpacePanning=true;controls.minPolarAngle=.01;controls.maxPolarAngle=Math.PI-.01;controls.minDistance=1.4;controls.maxDistance=80;controls.target.set(0,2.35,0);controls.autoRotate=false;controls.autoRotateSpeed=.42;controls.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
 scene.add(new THREE.HemisphereLight(0xffffff,0x9baaba,2.15));
 const sun=new THREE.DirectionalLight(0xffffff,3.0);sun.position.set(7,15,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);const fill=new THREE.DirectionalLight(0xd8eaff,1.05);fill.position.set(-9,7,-8);scene.add(fill);
 const root=new THREE.Group();scene.add(root);const layers={building:new THREE.Group(),feed:new THREE.Group(),water:new THREE.Group(),posts:new THREE.Group(),storage:new THREE.Group(),control:new THREE.Group(),brood:new THREE.Group(),eggs:new THREE.Group()};Object.values(layers).forEach(g=>root.add(g));
 const mat=(color,roughness=.75,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,transparent,opacity,side:THREE.DoubleSide});
 const concrete=mat('#aeb9c2',.92),wall=mat('#71818d',.82),roof=mat('#536574',.58),wood=mat('#805333',.9),gold=mat('#d59a3e'),blue=mat('#278fc0',.42),green=mat('#568a63',.78),violet=mat('#7866a7',.72),dark=mat('#3d4d59',.82),steel=mat('#71889a',.62),meshMat=new THREE.MeshStandardMaterial({color:'#8799a5',metalness:.35,roughness:.8,wireframe:true});
+function proceduralTexture(kind){
+ const c=document.createElement('canvas');c.width=512;c.height=512;
+ const ctx=c.getContext('2d');
+ const palettes={
+  metal:['#667783','#8796a0','#52636f'],
+  wood:['#5b3824','#91613d','#71482e'],
+  concrete:['#9ca7ad','#bac1c5','#87939a']
+ };
+ const p=palettes[kind];ctx.fillStyle=p[0];ctx.fillRect(0,0,512,512);
+ if(kind==='wood'){
+  for(let i=0;i<85;i++){const y=(i*37)%512;ctx.strokeStyle=i%4===0?p[2]:p[1];ctx.globalAlpha=.12+(i%5)*.025;ctx.lineWidth=1+(i%3);ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(130,y-8,330,y+9,512,y-3);ctx.stroke();}
+  for(let i=0;i<18;i++){ctx.globalAlpha=.12;ctx.strokeStyle=p[2];ctx.lineWidth=2;ctx.beginPath();ctx.ellipse((i*83)%512,(i*59)%512,12+(i%4)*3,5+(i%3)*2,0,0,Math.PI*2);ctx.stroke();}
+ }else if(kind==='metal'){
+  for(let i=0;i<512;i+=4){ctx.globalAlpha=i%16===0?.18:.045;ctx.fillStyle=i%16===0?p[2]:p[1];ctx.fillRect(i,0,1,512);}
+  for(let i=0;i<90;i++){ctx.globalAlpha=.08;ctx.fillStyle=i%2?p[1]:p[2];ctx.fillRect((i*67)%512,(i*113)%512,2+(i%3),1+(i%2));}
+ }else{
+  for(let i=0;i<2200;i++){ctx.globalAlpha=.06+(i%4)*.015;ctx.fillStyle=i%2?p[1]:p[2];ctx.fillRect((i*73)%512,(i*137)%512,1+(i%3),1+(i%2));}
+ }
+ ctx.globalAlpha=1;
+ const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+concrete.map=proceduralTexture('concrete');concrete.roughness=.96;
+wall.map=proceduralTexture('metal');wall.metalness=.55;wall.roughness=.62;
+roof.map=proceduralTexture('metal');roof.metalness=.72;roof.roughness=.42;
+wood.map=proceduralTexture('wood');wood.roughness=.88;
+steel.metalness=.72;steel.roughness=.42;
+
 function box(group,name,x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.name=name;m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
 function cyl(group,name,x,y,z,r,h,material){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,12),material);m.position.set(x,y,z);m.name=name;m.castShadow=true;group.add(m);return m}
 function beam(group,name,a,b,r,material){const v1=new THREE.Vector3(...a),v2=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(v2,v1);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),material);m.position.copy(v1).add(v2).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.name=name;group.add(m);return m}
