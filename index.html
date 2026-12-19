@@ -300,13 +300,100 @@ function base(g,w,d){box(g,'Model display plinth',0,-.18,0,w,.25,d,concrete)}
  }}
  box(g,'Clean egg collection crate',0,.45,1.65,1.1,.65,.8,green);
 }
+
+/* Detailed engineering pass: add recognizable subassemblies to every standalone view. */
+function plate(g,name,x,y,z,sx,sy,sz,material){return box(g,name,x,y,z,sx,sy,sz,material)}
+function addBolt(g,name,x,y,z,r=.025){cyl(g,name,x,y,z,r,.035,steel)}
+function addPipeClip(g,name,x,y,z){const c=new THREE.Mesh(new THREE.TorusGeometry(.09,.018,6,14),steel);c.position.set(x,y,z);c.rotation.x=Math.PI/2;c.name=name;g.add(c)}
+// Whole-house details: roof sheet ribs, ridge closure, fascia, gutters, post shoes and wall ventilation.
+for(const x of [-4.16,4.16]){
+  beam(layers.building,'Roof fascia',[x,3.34,-5.42],[x,3.34,5.42],.065,dark);
+  beam(layers.building,'Rain gutter',[x,3.28,-5.35],[x,3.28,5.35],.045,steel);
+  beam(layers.building,'Downpipe',[x,1.7,4.9],[x,3.25,4.9],.035,steel);
+}
+for(const z of [-5.05,5.05]){
+  beam(layers.building,'Gable ridge trim',[0,5.73,z],[0,5.73,z+.03],.07,steel);
+  for(const x of [-3,-2,-1,1,2,3])addBolt(layers.building,'Roof fixing bolt',x,5.55-Math.abs(x)*.5,z,.022);
+}
+for(const z of [-4.5,-2.25,0,2.25,4.5]){
+  plate(layers.posts,'Ridge post connection plate',0,5.42,z,.28,.24,.07,steel);
+  addBolt(layers.posts,'Post shoe anchor',.12,.12,z,.025);
+}
+for(const x of [-4,4])for(let z=-4.5;z<=4.51;z+=1.5){
+  plate(layers.building,'Ventilation louver',x,3.48,z,.035,.09,.62,steel);
+}
+// Feed-system detail: hopper outlet, split manifold, four guarded troughs, support clamps and repeated pans.
+{
+ const g=standalone.feed;
+ cyl(g,'Feed store outlet collar',0,.12,-1.62,.22,.22,dark);
+ beam(g,'Feed distribution manifold',[0,.9,-1.45],[-2.7,.9,-1.45],.07,gold);
+ beam(g,'Feed distribution manifold',[0,.9,-1.45],[2.7,.9,-1.45],.07,gold);
+ for(let i=0;i<4;i++){const x=-2.7+i*1.8;
+  plate(g,'Feeder trough base',x,.38,1.05,.46,.08,4.95,dark);
+  plate(g,'Feeder trough side guard left',x-.2,.59,1.05,.035,.28,4.9,steel);
+  plate(g,'Feeder trough side guard right',x+.2,.59,1.05,.035,.28,4.9,steel);
+  for(let z=-1.25;z<=3.35;z+=.75){addPipeClip(g,'Feeder support clamp',x,.58,z);addBolt(g,'Feeder pan fastener',x,.43,z,.018);}
+ }
+ plate(g,'Feed hopper inspection hatch',.55,1.55,-2.35,.08,.55,.42,steel);
+ plate(g,'Feed store access door',.87,1.3,-2.35,.05,1.0,.62,green);
+}
+// Water-system detail: service manifold, isolation valves, gauge, filter bowl, clips and flush handles.
+{
+ const g=standalone.water;
+ cyl(g,'Filter transparent bowl',0,.86,-1.25,.16,.42,blue);
+ cyl(g,'Pressure gauge',.55,1.58,-.35,.16,.08,steel);
+ cyl(g,'Main isolation valve handle',-.28,1.25,-.65,.16,.045,green);
+ for(const x of [-2.5,0,2.5]){
+  for(let z=.25;z<=2.8;z+=.55)addPipeClip(g,'Water pipe support clip',x,1.08,z);
+  cyl(g,'Flush valve handle',x,.57,3.35,.11,.05,green);
+  plate(g,'Water line identification tag',x,1.24,-.05,.25,.08,.16,steel);
+ }
+}
+// Brooding detail: framed removable panels, gate, feeder rims, drinker trays and bedding boundary.
+{
+ const g=standalone.brood;
+ for(let x=-2.6;x<=2.61;x+=1.3){
+  beam(g,'Chick partition top rail',[x,.98,-1.95],[Math.min(x+1.3,2.6),.98,-1.95],.035,wood);
+  beam(g,'Chick partition lower rail',[x,.12,-1.95],[Math.min(x+1.3,2.6),.12,-1.95],.03,wood);
+ }
+ plate(g,'Brooding access gate',2.95,.55,-1.9,.08,.95,.82,gold);
+ for(const x of [-1.8,0,1.8]){
+  cyl(g,'Chick feeder tray rim',x,.18,.4,.31,.06,dark);
+  cyl(g,'Chick feeder top cover',x,.73,.4,.16,.06,gold);
+  cyl(g,'Chick drinker catch tray',x,.09,1.35,.29,.07,blue);
+ }
+}
+// ESP32 detail: DIN rail, terminal blocks, cable glands, status LEDs and labeled service modules.
+{
+ const g=standalone.control;
+ plate(g,'DIN mounting rail',0,1.28,.39,1.75,.045,.08,steel);
+ for(let i=0;i<6;i++)plate(g,'Terminal block',-.72+i*.29,1.42,.43,.22,.24,.18,i%2?green:gold);
+ plate(g,'ESP32 USB connector',.7,1.72,.44,.2,.09,.12,dark);
+ for(let i=0;i<3;i++){const led=new THREE.Mesh(new THREE.SphereGeometry(.045,12,8),new THREE.MeshStandardMaterial({color:i===0?'#48b879':i===1?'#e8b45b':'#4a9ed1',emissive:i===0?'#174b2d':i===1?'#53390f':'#123d56'}));led.position.set(-.45+i*.16,1.82,.45);led.name='Controller status LED';g.add(led);}
+ for(let i=0;i<4;i++)cyl(g,'Cable gland',-.85+i*.55,.34,.35,.075,.12,dark);
+ plate(g,'Enclosure door',0,1.55,.34,2.25,2.25,.055,violet);
+}
+// Egg handling detail: individual nest dividers, sloped roofs, nest mats, collection lips and tray guides.
+{
+ const g=standalone.eggs;
+ for(const side of [-1,1])for(let i=0;i<4;i++){
+  const z=-1.35+i*.8;
+  plate(g,'Nest box divider',side*1.65,1.18,z-.36,.055,1.08,.06,dark);
+  plate(g,'Nest box roof',side*1.65,1.73,z,1.3,.09,.82,wood);
+  plate(g,'Nest bedding mat',side*1.65,.66,z,1.05,.035,.56,green);
+  plate(g,'Egg collection tray guide',side*1.65,.38,z+.66,1.35,.045,.08,steel);
+  for(let j=0;j<2;j++)cyl(g,'Egg collection roller',side*1.65-.42+j*.84,.34,z+.58,.045,.08,dark);
+ }
+ plate(g,'Egg sorting work surface',0,.83,.25,1.8,.08,.95,steel);
+}
+
 const modelInfo={
- house:['3D HOUSE EXPLORER','Whole building view: the existing building, four feed routes, three water lines and central support posts.'],
- feed:['3D FEEDING SYSTEM','Standalone model: central dry feed store, manual refill chutes and four separate feeder routes. Motorized auger automation is deferred to keep the first build affordable and reliable.'],
- water:['3D WATERING SYSTEM','Standalone model: tank, filter, pressure regulator, main supply, three drinker lines and end-of-line flush valves. Water remains available continuously.'],
- brood:['3D BROODING AREA','Standalone chick-zone model: removable partitions, chick-sized feeders and drinkers, and clean bedding. Provide suitable brooding warmth using a safely managed setup.'],
- control:['3D ESP32 CONTROL SYSTEM','Standalone low-voltage concept: protected enclosure, ESP32 board, fuse/protection and sensor terminals. Monitoring first; qualified adult/electrician for mains work.'],
- eggs:['3D EGG HANDLING SYSTEM','Standalone layer-stage concept: nest-box compartments, collection shelves and clean egg crates. Manual collection first; use only if the flock is a laying flock.']
+ house:['3D HOUSE EXPLORER','DETAILED WHOLE-HOUSE MODEL · 10 m × 8 m shell · continuous single gable roof with one ridge along the 10 m axis · two roof slopes · closed ridge cap · central timber post row · four feed routes · three water lines · external feed hopper · control enclosure · removable chick zone · layer-stage egg station. Select any roof, wall, post, pipe, feeder, fitting or station to inspect its purpose, material, conceptual dimensions, installation notes and cost basis.'],
+ feed:['3D FEEDING SYSTEM','DETAILED FEED ASSEMBLY · sealed dry store · inspection hatch · outlet collar · split distribution manifold · four separate trough routes · side guards · access pans · independent support legs and clamps. Manual refill is the low-cost first phase.'],
+ water:['3D WATERING SYSTEM','DETAILED WATER ASSEMBLY · source tank and lid · main isolation · filter bowl · pressure regulator and gauge · distribution header · three drinker lines · support clips · nipple droppers · flush valves. Drinking water remains continuously available.'],
+ brood:['3D BROODING AREA','DETAILED CHICK ZONE · framed removable partitions · access gate · chick guard · starter feeder trays · chick drinkers with catch trays · dry bedding boundary. Brooding warmth must be safely provided and supervised.'],
+ control:['3D ESP32 CONTROL SYSTEM','DETAILED CONTROL ENCLOSURE · enclosure door · ESP32 board and USB connector · DIN rail · terminal blocks · fuse/protection module · cable glands · status indicators · low-voltage sensor cables. Monitoring first; qualified adult/electrician for mains work.'],
+ eggs:['3D EGG HANDLING SYSTEM','DETAILED LAYER-STAGE ASSEMBLY · individual nest compartments · dividers · sloped roofs · bedding mats · entrance lips · collection shelves and roller guides · sorting surface · clean egg crates. Manual collection first; only for laying flocks.']
 };
 function showModel(name){
  if(exploded){for(const [o,p] of originalPositions)o.position.copy(p);originalPositions.clear();exploded=false;document.getElementById('explode-toggle').classList.remove('active');document.getElementById('explode-toggle').textContent='Explode view';}
