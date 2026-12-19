@@ -205,7 +205,7 @@ box(layers.building,'Ridge vent opening',0,5.62,0,.12,.06,9.25,dark);
 
 /* Independent, switchable system models. These are isolated views, not merely hidden layers. */
 const standalone={};
-function group(name){const g=new THREE.Group();g.name=name;scene.add(g);standalone[name]=g;return g}
+function group(name){const g=new THREE.Group();g.name=name;g.visible=false;scene.add(g);standalone[name]=g;return g}
 function base(g,w,d){box(g,'Model display plinth',0,-.18,0,w,.25,d,concrete)}
 // Feed: storage hopper, four separate feed tracks, pans and manual refill arrangement.
 {
@@ -296,7 +296,7 @@ const descriptions={
  'Protected control enclosure':'Reserved low-voltage control area near the entrance. Use suitable enclosure, fusing and cable protection; mains work belongs to a qualified electrician.'
 };
 function selectObject(o){selected=o;document.getElementById('part-title').textContent=o?.name||'Whole poultry house';document.getElementById('part-desc').textContent=descriptions[o?.name]||'A detailed 3D part of the proposed '+(o?.parent===layers.feed?'feed':o?.parent===layers.water?'water':'building')+' system. Confirm exact dimensions and manufacturer requirements before fabrication.'}
-renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(root.children.flatMap(g=>g.children),true)[0];if(hit)selectObject(hit.object)});
+renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const active=document.querySelector('[data-model].active')?.dataset.model||'house';const targets=active==='house'?root.children.flatMap(g=>g.children):[standalone[active]];const hit=raycaster.intersectObjects(targets,true)[0];if(hit)selectObject(hit.object)});
 document.querySelectorAll('[data-layer]').forEach(el=>el.addEventListener('change',()=>layers[el.dataset.layer].visible=el.checked));
 document.getElementById('reset').onclick=()=>{showModel(document.querySelector('[data-model].active')?.dataset.model||'house')};
 document.getElementById('topview').onclick=()=>{camera.position.set(0,19,.01);controls.target.set(0,0,0);controls.update()};
