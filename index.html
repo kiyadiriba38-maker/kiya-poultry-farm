@@ -59,7 +59,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
 <main class="main">
  <header class="top"><div class="crumb">KIYA PROJECTS&nbsp; / &nbsp;<b>KIYA 500</b></div><div class="status">● CONCEPT DESIGN · NOT FOR CONSTRUCTION</div></header>
  <div class="content" id="overview">
-  <div class="heading"><div><div class="eyebrow">POULTRY FARM ENGINEERING / 01</div><h1>KIYA 500 — House systems</h1><p>Interactive concept model of the existing poultry building and its proposed equipment layout.</p></div><div class="tag">SEND A FA · ETHIOPIA</div></div>
+  <div class="heading"><div><div class="eyebrow">POULTRY FARM ENGINEERING / 01</div><h1>KIYA 500 — House systems</h1><p>Interactive concept model of the existing poultry building and its proposed equipment layout.</p></div><div class="tag">SENDAFA · ETHIOPIA</div></div>
   <div class="metrics">
    <div class="metric"><small>Existing building footprint</small><strong>80 m²</strong><em>8 m × 10 m</em></div>
    <div class="metric"><small>Initial planning target</small><strong>500 birds</strong><em>Capacity requires local verification</em></div>
@@ -70,7 +70,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
    <section class="viewer">
     <div class="view-head"><div><b>3D HOUSE EXPLORER</b><br><small>Drag to orbit · scroll to zoom · right-drag to pan</small></div><div class="tag">MODEL SCALE: CONCEPTUAL</div></div>
     <div id="scene" aria-label="Interactive 3D poultry house model"></div>
-    <div class="view-foot"><span>Click a visible component to inspect it. Toggle layers on the right.</span><div class="view-tools"><button id="reset">Reset view</button><button id="topview">Top view</button></div></div>
+    <div class="view-foot"><span>Click a visible component to inspect it. Toggle layers on the right.</span><div class="view-tools"><button id="cinematic">Cinematic view</button><button id="reset">Reset view</button><button id="topview">Top view</button></div></div>
    </section>
    <aside class="inspect">
     <h3>Model layers</h3><p>Show or hide parts of the concept model.</p>
@@ -190,6 +190,6 @@ document.getElementById('reset').onclick=()=>{camera.position.set(13,10.5,16);co
 document.getElementById('topview').onclick=()=>{camera.position.set(0,19,.01);controls.target.set(0,0,0);controls.update()};
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.target).scrollIntoView({behavior:'smooth',block:'start'})}));
 function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
-const cinematicStart=performance.now();function animate(){requestAnimationFrame(animate);if(performance.now()-cinematicStart>9500)controls.autoRotate=false;controls.update();renderer.render(scene,camera)}animate();
+let cinematicUntil=performance.now()+9500;function animate(){requestAnimationFrame(animate);if(performance.now()>cinematicUntil)controls.autoRotate=false;controls.update();renderer.render(scene,camera)}document.getElementById('cinematic').onclick=()=>{camera.position.set(13,10.5,16);controls.target.set(0,2.35,0);controls.autoRotate=true;cinematicUntil=performance.now()+12000;controls.update()};animate();
 </script>
 </body></html>
