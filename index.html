@@ -96,7 +96,7 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
    <section class="viewer">
     <div class="view-head"><div><b id="viewer-title">3D HOUSE EXPLORER</b><br><small>Drag to orbit · scroll to zoom · right-drag to pan</small></div><div class="tag">MODEL SCALE: CONCEPTUAL</div></div>
     <div class="model-select" id="model-select"><button class="active" data-model="house">Whole house</button><button data-model="feed">Feeding system</button><button data-model="water">Watering system</button><button data-model="brood">Brooding area</button><button data-model="control">ESP32 control</button><button data-model="eggs">Egg handling</button></div>
-    <div class="model-caption" id="model-caption">Whole building view: the original building, four feed routes, three water lines and central support posts.</div>
+    <div class="model-caption" id="model-caption">Whole building view: existing shell, closed gable roof, ridge posts, four feed routes, three water lines, external feed hopper, chick-stage brooding zone and optional layer-stage egg station.</div>
     <div id="scene" aria-label="Interactive 3D poultry house model"><div id="viewer-status" class="viewer-status" role="status" aria-live="polite"><div><strong>Loading interactive 3D model…</strong><small>Preparing the engineering viewer. This may take a moment.</small></div></div><div id="dimension-overlay" style="display:none;position:absolute;left:12px;top:12px;z-index:2;padding:9px 11px;border:1px solid rgba(130,150,170,.35);border-radius:8px;background:rgba(255,255,255,.88);color:#344b61;font-size:11px;pointer-events:none">HOUSE ENVELOPE · 8 m × 10 m<br>Wall height · approximately 3.5–4 m<br>Closed ridge · assumed 26.6° pitch; verify pitch and post spacing on site</div></div>
     <div class="view-foot"><span>Drag: orbit · right-drag: pan · wheel/pinch: zoom · tap/click: inspect</span><div class="view-tools"><button id="cinematic">Cinematic</button><button id="reset">Reset</button><button id="topview">Top view</button></div></div>
     <div class="cad-panel"><span class="cad-label">CAD CAMERA</span><button data-cad="left" title="Rotate left">↶</button><button data-cad="right" title="Rotate right">↷</button><button data-cad="up" title="Rotate up">↑</button><button data-cad="down" title="Rotate down">↓</button><button data-cad="panleft" title="Pan left">⇤</button><button data-cad="panright" title="Pan right">⇥</button><button data-cad="panup" title="Pan up">⇧</button><button data-cad="pandown" title="Pan down">⇩</button><button data-cad="zoomin">＋ Zoom</button><button data-cad="zoomout">－ Zoom</button><button id="grid-toggle" class="active">Grid on</button><button id="explode-toggle">Explode view</button><button id="dimension-toggle">Dimensions</button><button id="section-toggle">Section cut</button></div>
@@ -109,6 +109,8 @@ body{background:radial-gradient(ellipse at 15% 0%,#fff 0%,#edf3f8 48%,#e5edf5 10
     <div class="layer"><label><i class="dot" style="background:#c38b62"></i> Central support posts</label><input type="checkbox" checked data-layer="posts"></div>
     <div class="layer"><label><i class="dot" style="background:#78c69a"></i> External feed hopper</label><input type="checkbox" checked data-layer="storage"></div>
     <div class="layer"><label><i class="dot" style="background:#a98ce0"></i> Entrance control area</label><input type="checkbox" checked data-layer="control"></div>
+    <div class="layer"><label><i class="dot" style="background:#c79b65"></i> Chick brooding zone</label><input type="checkbox" checked data-layer="brood"></div>
+    <div class="layer"><label><i class="dot" style="background:#8b9c77"></i> Egg handling (layer stage)</label><input type="checkbox" checked data-layer="eggs"></div>
     <div class="detail"><small>SELECTED COMPONENT</small><h4 id="part-title">Whole poultry house</h4><p id="part-desc">Select any visible component in the 3D model to inspect its function and build notes.</p><div class="inspect-detail"><div class="spec"><small>PURPOSE</small><span id="part-purpose">Whole-house layout reference.</span></div><div class="spec"><small>MATERIALS / BUY VS DIY</small><span id="part-materials">Local fabrication where practical; buy specialist components.</span></div><div class="spec"><small>MEASUREMENTS</small><span id="part-measure">Building footprint shown as 8 m × 10 m; component dimensions are conceptual.</span></div><div class="spec"><small>INSTALLATION / SAFETY</small><span id="part-install">Verify site dimensions and safe clearances before construction.</span></div><div class="spec"><small>COST</small><span id="part-cost">No price assumed. Enter local ETB prices in the materials worksheet after site measurement.</span></div></div></div>
    </aside>
   </div>
@@ -180,7 +182,7 @@ const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=true;controls.screenSpacePanning=true;controls.minPolarAngle=.01;controls.maxPolarAngle=Math.PI-.01;controls.minDistance=1.4;controls.maxDistance=80;controls.target.set(0,2.35,0);controls.autoRotate=false;controls.autoRotateSpeed=.42;controls.mouseButtons={LEFT:THREE.MOUSE.ROTATE,MIDDLE:THREE.MOUSE.DOLLY,RIGHT:THREE.MOUSE.PAN};
 scene.add(new THREE.HemisphereLight(0xffffff,0x9baaba,2.15));
 const sun=new THREE.DirectionalLight(0xffffff,3.0);sun.position.set(7,15,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);const fill=new THREE.DirectionalLight(0xd8eaff,1.05);fill.position.set(-9,7,-8);scene.add(fill);
-const root=new THREE.Group();scene.add(root);const layers={building:new THREE.Group(),feed:new THREE.Group(),water:new THREE.Group(),posts:new THREE.Group(),storage:new THREE.Group(),control:new THREE.Group()};Object.values(layers).forEach(g=>root.add(g));
+const root=new THREE.Group();scene.add(root);const layers={building:new THREE.Group(),feed:new THREE.Group(),water:new THREE.Group(),posts:new THREE.Group(),storage:new THREE.Group(),control:new THREE.Group(),brood:new THREE.Group(),eggs:new THREE.Group()};Object.values(layers).forEach(g=>root.add(g));
 const mat=(color,roughness=.75,transparent=false,opacity=1)=>new THREE.MeshStandardMaterial({color,roughness,transparent,opacity,side:THREE.DoubleSide});
 const concrete=mat('#aeb9c2',.92),wall=mat('#71818d',.82),roof=mat('#536574',.58),wood=mat('#805333',.9),gold=mat('#d59a3e'),blue=mat('#278fc0',.42),green=mat('#568a63',.78),violet=mat('#7866a7',.72),dark=mat('#3d4d59',.82),steel=mat('#71889a',.62),meshMat=new THREE.MeshStandardMaterial({color:'#8799a5',metalness:.35,roughness:.8,wireframe:true});
 function box(group,name,x,y,z,sx,sy,sz,material){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);m.position.set(x,y,z);m.name=name;m.castShadow=true;m.receiveShadow=true;group.add(m);return m}
@@ -219,6 +221,13 @@ for(const x of [1.95,2.95])for(const z of [5.9,6.6])beam(layers.storage,'Feed ho
 box(layers.storage,'Feed hopper access platform',2.45,.12,6.25,2.1,.16,1.8,steel);
 box(layers.control,'Protected control enclosure',2.8,1.45,4.25,.85,.95,.35,violet);
 box(layers.control,'Control mounting stand',2.8,.72,4.25,.12,1.35,.12,steel);
+box(layers.brood,'Brooding zone floor marker',0,.015,-3.65,7.2,.025,2.1,mat('#d7c39d'));
+for(const x of [-3.5,-2.8,-2.1,-1.4,-.7,0,.7,1.4,2.1,2.8,3.5])box(layers.brood,'Removable chick-zone partition',x,.48,-4.55,.055,.95,.07,wood);
+box(layers.brood,'Chick guard panel',0,.35,-2.55,7.1,.7,.08,gold);
+for(const x of [-2.4,0,2.4]){cyl(layers.brood,'Chick feeder',x,.42,-3.65,.24,.48,gold);cyl(layers.brood,'Chick drinker',x,.22,-2.95,.22,.28,blue);}
+box(layers.eggs,'Egg collection work table',-2.75,.82,3.85,1.5,.12,.85,steel);
+for(let i=0;i<3;i++)box(layers.eggs,'Clean egg collection crate',-3.15+i*.4,.45,3.85,.32,.45,.55,green);
+box(layers.eggs,'Egg handling washable back panel',-2.75,1.35,4.27,1.55,.9,.06,wall);
 
 // Trough lips and individual feeder points make the four feed routes readable in the model.
 [-2.7,-.9,.9,2.7].forEach((x,i)=>{
